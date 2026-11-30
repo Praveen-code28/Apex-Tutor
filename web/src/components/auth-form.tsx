@@ -25,15 +25,15 @@ const PHASE_LABEL: Record<CeremonyPhase, string> = {
 const COPY = {
   login: {
     submit: "Authenticate with passkey",
-    busy: "Waiting for authenticator…",
+    busy: "Waiting for authenticator",
     hint: "The private half never leaves your device. The API stores only the public key.",
-    switchText: "No passport yet?",
-    switchLabel: "Enrol a principal",
+    switchText: "No account yet?",
+    switchLabel: "Create an account",
     switchHref: "/register",
   },
   register: {
-    submit: "Create passkey passport",
-    busy: "Waiting for authenticator…",
+    submit: "Create passkey account",
+    busy: "Waiting for authenticator",
     hint: "A passkey is bound to your device and origin. No password is ever created or sent.",
     switchText: "Already enrolled?",
     switchLabel: "Sign in instead",
@@ -112,14 +112,10 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
   return (
     <div>
-      <form onSubmit={onSubmit} className="space-y-5" noValidate>
-        <div className="space-y-2">
-          <label
-            htmlFor="email"
-            className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-muted"
-          >
-            <span>Email</span>
-            <span className="text-muted/50">01</span>
+      <form onSubmit={onSubmit} className="space-y-4" noValidate>
+        <div>
+          <label htmlFor="email" className="type-small text-slate">
+            Email
           </label>
           <input
             id="email"
@@ -133,18 +129,14 @@ export function AuthForm({ mode }: { mode: Mode }) {
             onChange={(event) => setEmail(event.target.value)}
             disabled={busy}
             placeholder="operator@example.com"
-            className="w-full rounded-sm border border-line bg-background/60 px-3.5 py-2.5 font-mono text-sm text-foreground outline-none transition-colors placeholder:text-muted/40 focus:border-accent/60 focus:bg-background disabled:opacity-60"
+            className="field mt-1"
           />
         </div>
 
         {mode === "register" ? (
-          <div className="space-y-2">
-            <label
-              htmlFor="display-name"
-              className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-muted"
-            >
-              <span>Display name</span>
-              <span className="text-muted/50">02</span>
+          <div>
+            <label htmlFor="display-name" className="type-small text-slate">
+              Display name
             </label>
             <input
               id="display-name"
@@ -157,7 +149,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
               onChange={(event) => setDisplayName(event.target.value)}
               disabled={busy}
               placeholder="Praveen Parth"
-              className="w-full rounded-sm border border-line bg-background/60 px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted/40 focus:border-accent/60 focus:bg-background disabled:opacity-60"
+              className="field mt-1"
             />
           </div>
         ) : null}
@@ -166,7 +158,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
           type="submit"
           disabled={busy || supported === false}
           aria-busy={busy}
-          className="group flex w-full items-center justify-center gap-2 rounded-sm bg-accent px-4 py-2.5 text-sm font-medium text-ink transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal disabled:cursor-not-allowed disabled:opacity-50"
+          className="btn btn-primary w-full"
         >
           <svg
             aria-hidden="true"
@@ -187,42 +179,41 @@ export function AuthForm({ mode }: { mode: Mode }) {
         </button>
       </form>
 
-      <div aria-live="polite" className="mt-5 min-h-0">
+      <div aria-live="polite" className="mt-4">
         {error ? (
           <p
             role="alert"
-            className="rounded-sm border border-breach/30 bg-breach/10 px-3.5 py-2.5 text-xs leading-relaxed text-breach"
+            className="border border-seal px-3.5 py-2.5 type-small leading-relaxed text-seal"
           >
             {error}
           </p>
         ) : null}
 
         {busy ? (
-          <ol className="space-y-2 rounded-sm border border-line bg-background/40 px-3.5 py-3">
+          <ol className="border border-rule px-3.5 py-3">
             {PHASES.map((step, index) => {
               const done = index < activeIndex;
               const active = index === activeIndex;
               return (
                 <li
                   key={step}
-                  className={`flex items-center gap-2.5 font-mono text-[11px] ${
-                    active
-                      ? "text-accent"
-                      : done
-                        ? "text-muted"
-                        : "text-muted/40"
+                  className={`flex items-center gap-2.5 py-0.5 type-small ${
+                    active ? "text-ink" : "text-slate"
                   }`}
                 >
                   <span
-                    className={`grid size-4 shrink-0 place-items-center rounded-full border text-[8px] ${
+                    aria-hidden
+                    className={`grid size-4 shrink-0 place-items-center border ${
                       active
-                        ? "border-accent/60 bg-accent/15"
+                        ? "border-ink bg-ink text-chalk"
                         : done
-                          ? "border-accent/30 bg-accent/5"
-                          : "border-line"
+                          ? "border-ink text-ink"
+                          : "border-rule text-transparent"
                     }`}
                   >
-                    {done ? "✓" : active ? "•" : ""}
+                    <span className="text-[9px] leading-none">
+                      {done ? "✓" : "•"}
+                    </span>
                   </span>
                   {PHASE_LABEL[step]}
                 </li>
@@ -233,19 +224,19 @@ export function AuthForm({ mode }: { mode: Mode }) {
       </div>
 
       {supported === false ? (
-        <p className="mt-4 rounded-sm border border-seal/30 bg-seal/10 px-3.5 py-2.5 text-xs leading-relaxed text-seal">
+        <p className="mt-4 border border-seal px-3.5 py-2.5 type-small leading-relaxed text-seal">
           This browser does not expose WebAuthn. Use a recent Chrome, Edge, or
           Safari on a device with a platform authenticator or security key.
         </p>
       ) : null}
 
-      <p className="mt-6 text-xs leading-relaxed text-muted">{copy.hint}</p>
+      <p className="mt-5 type-small leading-relaxed text-slate">{copy.hint}</p>
 
-      <p className="mt-6 border-t border-line pt-5 text-xs text-muted">
+      <p className="mt-5 border-t border-rule pt-4 type-small text-slate">
         {copy.switchText}{" "}
         <Link
           href={copy.switchHref}
-          className="font-medium text-accent underline-offset-4 hover:underline"
+          className="font-medium text-press underline-offset-4 hover:underline"
         >
           {copy.switchLabel}
         </Link>

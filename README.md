@@ -48,7 +48,7 @@ Aegis_pass/
 | **Sandboxed tools** | Code runs in an E2B Firecracker microVM with a hard timeout. |
 | **Treasury** | A single-transaction ledger: the balance is authorised and debited atomically, never in two steps. |
 | **Audit** | Append-only rows, a SHA-256 hash chain and a Postgres trigger that rejects `UPDATE` and `DELETE`. |
-| **Observability** | A dashboard with a treasury monitor, the live ledger and a live workflow graph fed by server-sent events. |
+| **Observability** | An approval desk with the pending debit, the treasury wallet and the audit ledger, updated from a server-sent event feed. |
 
 ---
 
@@ -230,12 +230,12 @@ before the sandbox is created. The model cannot redirect a debit: the tool's
 argument schema has no `agent_id` field, so there is nothing to tamper with.
 
 ```
-authorize_and_deduct(agent_id=<from trusted state>, amount=500)
+authorize_and_deduct(agent_id=<bound by orchestration>, amount=500)
 create sandbox ──► run_code ──► kill
 ```
 
-The debit happens **before** execution and is not refunded when the sandbox
-fails — the attempt itself consumed a microVM.
+The treasury commits the debit **before** execution, and a failed sandbox does
+not refund it. A debit that cannot commit charges nothing.
 
 ---
 
@@ -381,7 +381,7 @@ Expected output (abridged):
 ```
 
 If `E2B_API_KEY` is not set the script says so explicitly and still shows the
-debit — the sandbox price is charged whether or not the microVM starts.
+debit: the treasury wrote the charge before it called the sandbox.
 
 With `--reject` the approval is refused instead: the tool never runs, the
 wallet is **not** charged and the script exits `0`, because a rejection is the

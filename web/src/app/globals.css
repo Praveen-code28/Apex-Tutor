@@ -1,83 +1,84 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   The Ledger Room — design tokens
-   Colour is evidence: every hue maps to one state in the system.
-     signal  verified / active / value moved
-     seal    human authority pending (HITL), ceilings at or above 75%
-     breach  denial, rejection, failed node, deduction
-     proof   cryptographic material only (hashes, key ids, signatures)
+   The Notary Ledger
+   A security-printed financial instrument: chalk paper, ink type, one seal.
+   Six core tokens only. Washes are derived with color-mix.
    --------------------------------------------------------------------------- */
 
 :root {
-  --ink: #0a0c0b;
-  --vault: #101412;
-  --raised: #161b18;
-  --rule: #242b26;
-  --rule-soft: #1a201c;
-  --paper: #e7ebe4;
-  --muted: #8c948c;
-  --signal: #35e08a;
-  --seal: #f5b93f;
-  --breach: #ff6b6b;
-  --proof: #5cd6f0;
+  --chalk: #f2f2ed;
+  --ink: #181a19;
+  --slate: #5c625e;
+  --rule: #c9cac3;
+  --seal: #7e2226;
+  --press: #2e4b5c;
 
-  /* Aliases kept so existing utilities (bg-surface, text-accent, ...) resolve. */
-  --background: var(--ink);
-  --foreground: var(--paper);
-  --surface: var(--vault);
-  --line: var(--rule);
-  --accent: var(--signal);
+  /* Derived washes, never new palette entries. */
+  --wash-ink: color-mix(in srgb, var(--ink) 4%, var(--chalk));
+  --wash-seal: color-mix(in srgb, var(--seal) 5%, var(--chalk));
+  --wash-press: color-mix(in srgb, var(--press) 6%, var(--chalk));
+  --ink-hover: color-mix(in srgb, var(--ink) 88%, var(--chalk));
 }
 
 @theme inline {
+  --color-chalk: var(--chalk);
   --color-ink: var(--ink);
-  --color-vault: var(--vault);
-  --color-raised: var(--raised);
+  --color-slate: var(--slate);
   --color-rule: var(--rule);
-  --color-rule-soft: var(--rule-soft);
-  --color-paper: var(--paper);
-  --color-muted: var(--muted);
-  --color-signal: var(--signal);
   --color-seal: var(--seal);
-  --color-breach: var(--breach);
-  --color-proof: var(--proof);
+  --color-press: var(--press);
 
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-surface: var(--surface);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
-
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-instrument-serif);
+  --font-sans: var(--font-public-sans);
+  --font-serif: var(--font-newsreader);
+  --font-display: var(--font-newsreader);
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--ink);
-  color: var(--paper);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  background-image:
-    linear-gradient(to right, rgb(53 224 138 / 0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(53 224 138 / 0.028) 1px, transparent 1px);
-  background-size: 72px 72px;
-  background-position: center top;
+  min-height: 100dvh;
+  background-color: var(--chalk);
+  color: var(--ink);
+  font-family: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: var(--signal);
-  color: var(--ink);
+  background: var(--press);
+  color: var(--chalk);
 }
 
 :focus-visible {
-  outline: 1px solid var(--signal);
+  outline: 2px solid var(--press);
   outline-offset: 2px;
+}
+
+button,
+input,
+select,
+textarea {
+  border-radius: 0;
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
 }
 
 * {
@@ -92,75 +93,238 @@ body {
 
 *::-webkit-scrollbar-thumb {
   background-color: var(--rule);
-  border-radius: 999px;
+  border-radius: 0;
 }
 
 *::-webkit-scrollbar-track {
   background: transparent;
 }
 
-/* Tabular, slashed-zero numerals for every monetary and hash value. */
-.tnum {
-  font-variant-numeric: tabular-nums slashed-zero;
-  font-feature-settings: "tnum" 1, "zero" 1;
+/* --- Type scale --------------------------------------------------------- */
+
+.type-display {
+  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  font-size: clamp(2.375rem, 5.2vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
 }
 
-/* Faint machined hatch used behind the HITL seal. */
-.ledger-hatch {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgb(245 185 63 / 0.14) 0px,
-    rgb(245 185 63 / 0.14) 1px,
-    transparent 1px,
-    transparent 7px
-  );
+.type-section {
+  font-family: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 
-/* A newly mounted ledger row fades in once; polling reuses the DOM node. */
-@keyframes aegis-row-in {
+.type-subhead {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.type-body {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.type-ui {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.type-small {
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Controls ----------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  padding: 8px 16px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  transition-property: background-color, border-color, color;
+  transition-duration: 120ms;
+}
+
+.btn-primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--chalk);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--ink-hover);
+  border-color: var(--ink-hover);
+}
+
+.btn-quiet {
+  background: transparent;
+  border-color: var(--rule);
+  color: var(--ink);
+}
+
+.btn-quiet:hover:not(:disabled) {
+  background: var(--wash-ink);
+  border-color: var(--slate);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+}
+
+.field {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--rule);
+  background: var(--chalk);
+  padding: 9px 12px;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--ink);
+  transition: border-color 120ms;
+}
+
+.field::placeholder {
+  color: var(--slate);
+}
+
+.field:hover:not(:disabled) {
+  border-color: var(--slate);
+}
+
+.field:focus {
+  border-color: var(--press);
+  outline: 2px solid var(--press);
+  outline-offset: 1px;
+}
+
+.field:disabled {
+  opacity: 0.55;
+}
+
+/* --- Surfaces ----------------------------------------------------------- */
+
+.panel {
+  border: 1px solid var(--rule);
+  background: var(--chalk);
+}
+
+.panel-wash {
+  border: 1px solid var(--rule);
+  background: var(--wash-ink);
+}
+
+.section-rule {
+  border-top: 2px solid var(--ink);
+}
+
+.seal-surface {
+  background: var(--wash-seal);
+}
+
+/* --- The single page-load moment --------------------------------------- */
+
+@keyframes aegis-thread-draw {
   from {
-    opacity: 0;
-    transform: translateY(-3px);
-    background-color: rgb(53 224 138 / 0.08);
+    stroke-dashoffset: 1;
   }
   to {
-    opacity: 1;
-    transform: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+.thread-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: aegis-thread-draw 600ms cubic-bezier(0.16, 1, 0.3, 1) 120ms forwards;
+}
+
+/* --- Seal stamp --------------------------------------------------------- */
+
+.seal-disc {
+  --seal-angle: -8deg;
+  transform: rotate(var(--seal-angle));
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.seal-disc[data-landed="true"] {
+  --seal-angle: -4deg;
+}
+
+/* --- Ledger ------------------------------------------------------------- */
+
+@keyframes aegis-entry-wash {
+  from {
+    background-color: color-mix(in srgb, var(--seal) 10%, transparent);
+  }
+  to {
     background-color: transparent;
   }
 }
 
-.animate-ledger-in {
-  animation: aegis-row-in 320ms ease-out both;
-}
-
-@keyframes aegis-sweep {
-  0% {
-    background-position: 0% 50%;
+@keyframes aegis-entry-thread {
+  from {
+    transform: scaleX(0);
   }
-  100% {
-    background-position: 200% 50%;
+  to {
+    transform: scaleX(1);
   }
 }
 
-.animate-sweep {
-  background-size: 200% 100%;
-  animation: aegis-sweep 2.4s linear infinite;
+.ledger-entry-new {
+  position: relative;
+  animation: aegis-entry-wash 200ms ease-out both;
 }
 
-@keyframes aegis-blink {
-  0%,
-  100% {
+.ledger-entry-new::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--seal);
+  transform-origin: left center;
+  animation: aegis-entry-thread 360ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+}
+
+/* --- Number settlement -------------------------------------------------- */
+
+@keyframes aegis-balance-swap {
+  from {
+    opacity: 0.15;
+  }
+  to {
     opacity: 1;
   }
-  50% {
-    opacity: 0.25;
-  }
 }
 
-.animate-blink {
-  animation: aegis-blink 1.6s steps(1, end) infinite;
+.balance-swap {
+  animation: aegis-balance-swap 180ms ease-out both;
 }
+
+/* --- Code preview ------------------------------------------------------- */
+
+.code-preview {
+  overflow: hidden;
+  transition: max-height 200ms ease-out;
+}
+
+/* --- Reduced motion ----------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -170,8 +334,15 @@ body {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .thread-line {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .ledger-entry-new::after {
+    transform: none !important;
   }
 }

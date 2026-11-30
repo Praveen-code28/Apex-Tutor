@@ -28,9 +28,9 @@ export function LogoutButton() {
       type="button"
       onClick={onClick}
       disabled={busy}
-      className="flex h-8 items-center border border-rule bg-vault px-3 font-mono text-[9px] uppercase tracking-[0.14em] text-muted/70 transition-colors hover:border-breach/40 hover:text-breach disabled:opacity-50"
+      className="border border-rule px-3 py-1.5 type-small text-slate transition-colors hover:border-seal hover:text-seal disabled:opacity-50"
     >
-      {busy ? "Revoking…" : "Sign out"}
+      {busy ? "Signing out" : "Sign out"}
     </button>
   );
 }

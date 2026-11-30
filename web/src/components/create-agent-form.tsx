@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 
 import { createAgent } from "@/lib/agents-client";
 import { ClientApiError } from "@/lib/client-http";
+import { formatMoney } from "@/lib/format";
 
 const PRESET_SCOPES = [
   { scope: "treasury:read", label: "Read balance" },
@@ -25,9 +26,9 @@ function toMinor(value: string): number | null {
   return Number.isSafeInteger(amount) && amount >= 0 ? amount : null;
 }
 
-function minorHint(value: string): string {
+function minorHint(value: string, currency: string): string {
   const minor = toMinor(value);
-  return minor === null ? "invalid amount" : `${minor} minor units`;
+  return minor === null ? "Invalid amount" : formatMoney(minor, currency);
 }
 
 export function CreateAgentForm() {
@@ -62,7 +63,9 @@ export function CreateAgentForm() {
 
     const invalid = candidates.find((value) => !SCOPE_RE.test(value));
     if (invalid) {
-      setError(`"${invalid}" is not a valid scope. Use domain:action, e.g. treasury:debit.`);
+      setError(
+        `"${invalid}" is not a valid scope. Use domain:action, e.g. treasury:debit.`,
+      );
       return;
     }
     setScopes((current) => Array.from(new Set([...current, ...candidates])));
@@ -89,7 +92,9 @@ export function CreateAgentForm() {
     const dailyMinor = toMinor(daily);
     const monthlyMinor = toMinor(monthly);
     if (perTxMinor === null || dailyMinor === null || monthlyMinor === null) {
-      setError("Spend limits must be positive amounts with at most two decimals.");
+      setError(
+        "Spend limits must be positive amounts with at most two decimals.",
+      );
       return;
     }
     if (!(perTxMinor <= dailyMinor && dailyMinor <= monthlyMinor)) {
@@ -126,12 +131,9 @@ export function CreateAgentForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5" noValidate>
-      <div className="space-y-2">
-        <label
-          htmlFor="agent-name"
-          className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted"
-        >
+    <form onSubmit={onSubmit} className="space-y-4" noValidate>
+      <div>
+        <label htmlFor="agent-name" className="type-small text-slate">
           Name
         </label>
         <input
@@ -143,16 +145,13 @@ export function CreateAgentForm() {
           onChange={(event) => setName(event.target.value)}
           disabled={busy}
           placeholder="treasury-bot"
-          className="w-full rounded-sm border border-line bg-background/60 px-3 py-2 font-mono text-sm outline-none transition-colors placeholder:text-muted/40 focus:border-accent/60 focus:bg-background disabled:opacity-60"
+          className="field mt-1"
         />
       </div>
 
-      <div className="space-y-2">
-        <label
-          htmlFor="agent-description"
-          className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted"
-        >
-          Purpose <span className="text-muted/40">optional</span>
+      <div>
+        <label htmlFor="agent-description" className="type-small text-slate">
+          Purpose <span className="text-slate">(optional)</span>
         </label>
         <input
           id="agent-description"
@@ -162,15 +161,13 @@ export function CreateAgentForm() {
           onChange={(event) => setDescription(event.target.value)}
           disabled={busy}
           placeholder="Pays vendor invoices"
-          className="w-full rounded-sm border border-line bg-background/60 px-3 py-2 text-sm outline-none transition-colors placeholder:text-muted/40 focus:border-accent/60 focus:bg-background disabled:opacity-60"
+          className="field mt-1"
         />
       </div>
 
-      <fieldset className="space-y-2">
-        <legend className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-          Scopes
-        </legend>
-        <div className="flex flex-wrap gap-1.5">
+      <fieldset>
+        <legend className="type-small text-slate">Scopes</legend>
+        <div className="mt-1 flex flex-wrap gap-1.5">
           {PRESET_SCOPES.map((preset) => {
             const active = scopes.includes(preset.scope);
             return (
@@ -180,10 +177,10 @@ export function CreateAgentForm() {
                 aria-pressed={active}
                 onClick={() => toggleScope(preset.scope)}
                 disabled={busy}
-                className={`rounded-full border px-2.5 py-1 font-mono text-[10px] tracking-[0.04em] transition-colors ${
+                className={`border px-2.5 py-1 type-small transition-colors ${
                   active
-                    ? "border-accent/40 bg-accent/10 text-accent"
-                    : "border-line bg-vault text-muted hover:text-foreground"
+                    ? "border-ink bg-ink/5 text-ink"
+                    : "border-rule text-slate hover:border-slate hover:text-ink"
                 }`}
               >
                 {preset.label}
@@ -192,15 +189,13 @@ export function CreateAgentForm() {
           })}
         </div>
         {scopes.length > 0 ? (
-          <p className="font-mono text-[10px] leading-relaxed text-muted/60">
+          <p className="mt-1.5 type-small leading-relaxed text-slate">
             {scopes.join(" · ")}
           </p>
         ) : (
-          <p className="font-mono text-[10px] text-seal/80">
-            No scopes granted.
-          </p>
+          <p className="mt-1.5 type-small text-seal">No scopes granted.</p>
         )}
-        <div className="flex gap-1.5">
+        <div className="mt-1.5 flex gap-1.5">
           <input
             type="text"
             value={customScope}
@@ -213,24 +208,22 @@ export function CreateAgentForm() {
             }}
             disabled={busy}
             placeholder="custom:scope"
-            className="min-w-0 flex-1 rounded-sm border border-line bg-background/60 px-2.5 py-1.5 font-mono text-[11px] outline-none transition-colors placeholder:text-muted/40 focus:border-accent/60 disabled:opacity-60"
+            aria-label="Custom scope"
+            className="field min-w-0 flex-1"
           />
           <button
             type="button"
             onClick={addCustomScope}
             disabled={busy || !customScope.trim()}
-            className="rounded-sm border border-line bg-vault px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-muted transition-colors hover:text-foreground disabled:opacity-40"
+            className="btn btn-quiet"
           >
             Add
           </button>
         </div>
       </fieldset>
 
-      <div className="space-y-2">
-        <label
-          htmlFor="agent-currency"
-          className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted"
-        >
+      <div>
+        <label htmlFor="agent-currency" className="type-small text-slate">
           Settlement currency
         </label>
         <select
@@ -238,21 +231,19 @@ export function CreateAgentForm() {
           value={currency}
           onChange={(event) => setCurrency(event.target.value)}
           disabled={busy}
-          className="w-full rounded-sm border border-line bg-background/60 px-3 py-2 font-mono text-sm outline-none transition-colors focus:border-accent/60 disabled:opacity-60"
+          className="field mt-1"
         >
           {CURRENCIES.map((code) => (
-            <option key={code} value={code} className="bg-vault">
+            <option key={code} value={code}>
               {code}
             </option>
           ))}
         </select>
       </div>
 
-      <div className="space-y-2">
-        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-          Spend ceilings
-        </span>
-        <div className="grid grid-cols-3 gap-2">
+      <div>
+        <span className="type-small text-slate">Spend ceilings</span>
+        <div className="mt-1 grid grid-cols-3 gap-2">
           {[
             { id: "per-tx", label: "Per tx", value: perTx, set: setPerTx },
             { id: "daily", label: "Daily", value: daily, set: setDaily },
@@ -263,10 +254,10 @@ export function CreateAgentForm() {
               set: setMonthly,
             },
           ].map((field) => (
-            <div key={field.id} className="space-y-1">
+            <div key={field.id}>
               <label
                 htmlFor={field.id}
-                className="block font-mono text-[9px] uppercase tracking-[0.1em] text-muted/60"
+                className="block type-small text-slate"
               >
                 {field.label}
               </label>
@@ -277,10 +268,10 @@ export function CreateAgentForm() {
                 value={field.value}
                 onChange={(event) => field.set(event.target.value)}
                 disabled={busy}
-                className="w-full rounded-sm border border-line bg-background/60 px-2 py-1.5 font-mono text-xs outline-none transition-colors focus:border-accent/60 disabled:opacity-60"
+                className="field nums mt-1 px-2"
               />
-              <p className="truncate font-mono text-[9px] text-muted/45">
-                {minorHint(field.value)}
+              <p className="mt-1 type-small text-slate">
+                {minorHint(field.value, currency)}
               </p>
             </div>
           ))}
@@ -292,33 +283,30 @@ export function CreateAgentForm() {
         onClick={() => setHitl((value) => !value)}
         aria-pressed={hitl}
         disabled={busy}
-        className="flex w-full items-center justify-between gap-3 rounded-sm border border-line bg-background/40 px-3 py-2.5 text-left transition-colors hover:border-line disabled:opacity-60"
+        className="flex w-full items-center justify-between gap-3 border border-rule px-3 py-2.5 text-left transition-colors hover:border-slate disabled:opacity-60"
       >
         <span>
-          <span className="block text-xs font-medium">Human in the loop</span>
-          <span className="mt-0.5 block text-[10px] leading-relaxed text-muted">
+          <span className="block type-ui font-medium text-ink">
+            Human in the loop
+          </span>
+          <span className="mt-0.5 block type-small leading-relaxed text-slate">
             Require owner approval for debits above policy
           </span>
         </span>
         <span
-          className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors ${
-            hitl ? "border-accent/50 bg-accent/20" : "border-line bg-vault"
+          aria-hidden
+          className={`grid size-5 shrink-0 place-items-center border ${
+            hitl ? "border-ink bg-ink text-chalk" : "border-rule text-transparent"
           }`}
         >
-          <span
-            className={`size-3.5 rounded-full transition-transform ${
-              hitl
-                ? "translate-x-[18px] bg-accent"
-                : "translate-x-[3px] bg-muted/60"
-            }`}
-          />
+          <span className="type-small leading-none">✓</span>
         </span>
       </button>
 
       {error ? (
         <p
           role="alert"
-          className="rounded-sm border border-breach/30 bg-breach/10 px-3 py-2 text-[11px] leading-relaxed text-breach"
+          className="border border-seal px-3 py-2 type-small leading-relaxed text-seal"
         >
           {error}
         </p>
@@ -327,10 +315,10 @@ export function CreateAgentForm() {
       {created ? (
         <p
           role="status"
-          className="rounded-sm border border-accent/30 bg-accent/10 px-3 py-2 text-[11px] leading-relaxed text-accent"
+          className="border border-rule bg-ink/5 px-3 py-2 type-small leading-relaxed text-ink"
         >
-          Minted <span className="font-mono">{created}</span>. The ed25519 seed
-          is wrapped with AES-256-GCM; only ciphertext is stored.
+          Minted {created}. The ed25519 seed is wrapped with AES-256-GCM; only
+          ciphertext is stored.
         </p>
       ) : null}
 
@@ -338,9 +326,9 @@ export function CreateAgentForm() {
         type="submit"
         disabled={busy}
         aria-busy={busy}
-        className="w-full rounded-sm bg-accent px-4 py-2.5 text-sm font-medium text-ink transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+        className="btn btn-primary w-full"
       >
-        {busy ? "Minting passport…" : "Mint agent"}
+        {busy ? "Minting Agent Passport" : "Mint agent"}
       </button>
     </form>
   );
