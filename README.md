@@ -560,3 +560,5 @@ These hold everywhere in the codebase and are enforced by the test suite:
 - [x] Phase 3 — LangGraph orchestration & Postgres checkpoints
 - [x] Phase 4 — E2B sandboxed tools & atomic treasury ledger
 - [x] Phase 5 — System integration, observability dashboard & end-to-end demo
+#   A e g i s _ p a s s  
+ 
