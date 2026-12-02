@@ -19,6 +19,7 @@
   --wash-seal: color-mix(in srgb, var(--seal) 5%, var(--chalk));
   --wash-press: color-mix(in srgb, var(--press) 6%, var(--chalk));
   --ink-hover: color-mix(in srgb, var(--ink) 88%, var(--chalk));
+  --slate-hover: color-mix(in srgb, var(--slate) 15%, var(--chalk));
 }
 
 @theme inline {
@@ -172,6 +173,10 @@ a {
   border-color: var(--ink-hover);
 }
 
+.btn-primary:focus-visible {
+  outline-color: var(--press);
+}
+
 .btn-quiet {
   background: transparent;
   border-color: var(--rule);
@@ -181,6 +186,10 @@ a {
 .btn-quiet:hover:not(:disabled) {
   background: var(--wash-ink);
   border-color: var(--slate);
+}
+
+.btn-quiet:focus-visible {
+  outline-color: var(--press);
 }
 
 .btn:disabled {
@@ -345,4 +354,44 @@ a {
   .ledger-entry-new::after {
     transform: none !important;
   }
+}
+
+/* --- Consistent panel spacing ------------------------------------------ */
+
+.panel-inner {
+  padding: 1rem 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .panel-inner {
+    padding: 1.25rem 1.5rem;
+  }
+}
+
+/* --- Thread button consistency ----------------------------------------- */
+
+.thread-btn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-bottom: 0.125rem;
+  border-bottom: 2px solid transparent;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  transition: border-color 120ms, color 120ms;
+}
+
+.thread-btn[aria-pressed="true"] {
+  border-color: var(--press);
+  color: var(--press);
+}
+
+.thread-btn:not([aria-pressed="true"]) {
+  border-color: var(--rule);
+  color: var(--slate);
+}
+
+.thread-btn:not([aria-pressed="true"]):hover {
+  border-color: var(--slate);
+  color: var(--ink);
 }

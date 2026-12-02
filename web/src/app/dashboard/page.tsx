@@ -40,7 +40,7 @@ export default async function DashboardPage() {
 
   return (
     <main id="main" className="mx-auto flex w-full max-w-[1200px] flex-1 flex-col px-5 pb-10 pt-4 sm:px-8">
-      <header className="border-b border-rule pb-3">
+      <header className="border-b border-rule pb-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
             <Link
@@ -71,7 +71,7 @@ export default async function DashboardPage() {
           </div>
         </div>
 
-        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <p className="type-small text-slate">
             Signed in as <span className="text-ink">{owner}</span>. Approve or
             reject a debit, then read what the ledger recorded.
@@ -114,7 +114,7 @@ export default async function DashboardPage() {
         <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_350px] lg:items-start">
           <div className="min-w-0">
             {items.length === 0 ? (
-              <div className="border border-dashed border-rule px-6 py-14 text-center">
+              <div className="border border-dashed border-rule panel-inner text-center">
                 <p className="type-ui font-medium text-ink">No agents yet</p>
                 <p className="mx-auto mt-2 max-w-sm type-small text-slate">
                   Mint your first Agent Passport to generate an ed25519 keypair,
@@ -136,47 +136,51 @@ export default async function DashboardPage() {
           </div>
 
           <aside className="space-y-6">
-            <div id="mint" className="panel scroll-mt-16 p-5">
-              <h3 className="type-ui font-medium text-ink">
-                Mint an Agent Passport
-              </h3>
-              <p className="mt-1 type-small text-slate">
-                Creates the keypair, wraps the seed, and writes an{" "}
-                <span className="text-ink">agent.created</span> audit entry.
-              </p>
-              <div className="mt-4">
-                <CreateAgentForm />
+            <div id="mint" className="panel scroll-mt-16">
+              <div className="panel-inner">
+                <h3 className="type-ui font-medium text-ink">
+                  Mint an Agent Passport
+                </h3>
+                <p className="mt-1 type-small text-slate">
+                  Creates the keypair, wraps the seed, and writes an{" "}
+                  <span className="text-ink">agent.created</span> audit entry.
+                </p>
+                <div className="mt-4">
+                  <CreateAgentForm />
+                </div>
               </div>
             </div>
 
-            <div id="session" className="panel-wash scroll-mt-16 p-5">
-              <h3 className="type-ui font-medium text-ink">Session</h3>
-              <dl className="mt-3 divide-y divide-rule border-t border-rule">
-                <div className="flex items-baseline justify-between gap-3 py-2">
-                  <dt className="type-small text-slate">Passkeys</dt>
-                  <dd className="nums type-small text-ink">
-                    {me.credential_count}
-                  </dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-3 py-2">
-                  <dt className="type-small text-slate">Last login</dt>
-                  <dd className="nums truncate text-right type-small text-ink">
-                    {formatDateTime(me.user.last_login_at, "never")}
-                  </dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-3 py-2">
-                  <dt className="type-small text-slate">Member since</dt>
-                  <dd className="nums truncate text-right type-small text-ink">
-                    {formatDateTime(me.user.created_at)}
-                  </dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-3 py-2">
-                  <dt className="type-small text-slate">Cookie</dt>
-                  <dd className="type-small text-ink">
-                    HttpOnly, SameSite=Lax
-                  </dd>
-                </div>
-              </dl>
+            <div id="session" className="panel-wash scroll-mt-16">
+              <div className="panel-inner">
+                <h3 className="type-ui font-medium text-ink">Session</h3>
+                <dl className="mt-3 divide-y divide-rule border-t border-rule">
+                  <div className="flex items-baseline justify-between gap-3 py-2">
+                    <dt className="type-small text-slate">Passkeys</dt>
+                    <dd className="nums type-small text-ink">
+                      {me.credential_count}
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-3 py-2">
+                    <dt className="type-small text-slate">Last login</dt>
+                    <dd className="nums truncate text-right type-small text-ink">
+                      {formatDateTime(me.user.last_login_at, "never")}
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-3 py-2">
+                    <dt className="type-small text-slate">Member since</dt>
+                    <dd className="nums truncate text-right type-small text-ink">
+                      {formatDateTime(me.user.created_at)}
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-3 py-2">
+                    <dt className="type-small text-slate">Cookie</dt>
+                    <dd className="type-small text-ink">
+                      HttpOnly, SameSite=Lax
+                    </dd>
+                  </div>
+                </dl>
+              </div>
             </div>
           </aside>
         </div>

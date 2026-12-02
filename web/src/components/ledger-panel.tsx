@@ -54,9 +54,9 @@ export function LedgerPanel({
   return (
     <section
       aria-labelledby="ledger-heading"
-      className="flex min-h-0 flex-col border border-rule bg-chalk p-4"
+      className="flex min-h-0 flex-col border border-rule bg-chalk"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
+      <div className="panel-inner flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <p className="type-small text-slate">Audit ledger</p>
           <h3 id="ledger-heading" className="type-ui font-medium text-ink">
@@ -83,24 +83,24 @@ export function LedgerPanel({
         </div>
       </div>
 
-      <p className="mt-1 type-small text-slate">
+      <p className="panel-inner border-t border-rule type-small text-slate">
         Append-only. UPDATE and DELETE are rejected by a trigger.
       </p>
 
       {error ? (
-        <p role="alert" className="mt-2 type-small text-seal">
+        <p role="alert" className="panel-inner border-t border-rule type-small text-seal">
           {error}
         </p>
       ) : null}
 
       {loading ? (
-        <p className="mt-3 type-small text-slate">Reading the ledger.</p>
+        <p className="panel-inner border-t border-rule type-small text-slate">Reading the ledger.</p>
       ) : entries.length === 0 ? (
-        <p className="mt-3 type-small text-slate">
+        <p className="panel-inner border-t border-rule type-small text-slate">
           No ledger entries yet. Start a workflow to write the first row.
         </p>
       ) : (
-        <ul className="mt-2 max-h-[220px] overflow-y-auto border-t border-rule">
+        <ul className="border-t border-rule">
           {entries.map((entry) => {
             const deduction = entry.event_type === "treasury.deduction";
             const amount =
@@ -117,32 +117,32 @@ export function LedgerPanel({
                 data-testid="ledger-row"
                 data-event-type={entry.event_type}
                 data-deduction={deduction ? "true" : undefined}
-                className={`border-b border-rule py-2 last:border-b-0 ${
+                className={`border-b border-rule py-3 last:border-b-0 ${
                   enteredId === entry.id ? "ledger-entry-new" : ""
                 }`}
               >
-                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                  <span className="nums type-small text-slate">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                  <span className="nums type-small text-slate shrink-0">
                     #{entry.sequence}
                   </span>
-                  <span className="type-small text-ink">{entry.event_type}</span>
+                  <span className="type-small text-ink shrink-0">{entry.event_type}</span>
                   {entry.outcome !== "allow" ? (
-                    <span className="type-small text-seal">{entry.outcome}</span>
+                    <span className="type-small text-seal shrink-0">{entry.outcome}</span>
                   ) : null}
                   <span
                     data-testid={deduction ? "ledger-deduction" : undefined}
-                    className="nums ml-auto type-small text-ink"
+                    className="nums type-small text-ink ml-auto"
                   >
                     {amount}
                   </span>
                 </div>
-                <div className="mt-0.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                <div className="mt-1 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                   <span className="nums type-small text-slate">
                     {hasBalance
                       ? `${formatMoney(
                           entry.balance_before_minor ?? 0,
                           entry.currency ?? "USD",
-                        )} to ${formatMoney(
+                        )} \u2192 ${formatMoney(
                           entry.balance_after_minor ?? 0,
                           entry.currency ?? "USD",
                         )}`
@@ -157,7 +157,7 @@ export function LedgerPanel({
                     {entry.entry_hash.slice(0, 8)}…
                   </span>
                 </div>
-                <p className="nums mt-0.5 type-small text-slate">
+                <p className="nums mt-1 type-small text-slate">
                   {formatDateTime(entry.created_at)}
                 </p>
               </li>

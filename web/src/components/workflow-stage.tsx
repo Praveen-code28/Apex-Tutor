@@ -24,7 +24,7 @@ export function WorkflowStage({
     <div className="border-y border-rule">
       <ol
         aria-label="Workflow stage"
-        className="flex flex-wrap items-stretch gap-x-2 gap-y-1 py-2"
+        className="flex flex-wrap items-stretch gap-x-3 gap-y-1 py-2"
       >
         {WORKFLOW_STAGES.map((stage, index) => {
           const active = index === current;
@@ -32,18 +32,29 @@ export function WorkflowStage({
             <li
               key={stage}
               aria-current={active ? "step" : undefined}
-              className={`flex items-center gap-2 px-1 ${
+              className={`flex items-center gap-2 px-1 py-1 ${
                 active
-                  ? "border-b-2 border-ink text-ink"
-                  : "border-b-2 border-transparent text-slate"
-              }`}
+                  ? "text-ink font-medium"
+                  : "text-slate"
+              } relative`}
             >
               <span className="type-small">{stage}</span>
               {index < WORKFLOW_STAGES.length - 1 ? (
-                <span aria-hidden className="type-small text-slate">
-                  →
+                <span
+                  aria-hidden
+                  className={`type-small transition-colors ${
+                    active ? "text-ink" : "text-rule"
+                  }`}
+                >
+                  \u2192
                 </span>
               ) : null}
+              {active && (
+                <span
+                  className="absolute bottom-[-2px] left-0 right-0 h-0.5 bg-ink"
+                  aria-hidden
+                />
+              )}
             </li>
           );
         })}

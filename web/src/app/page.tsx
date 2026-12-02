@@ -159,16 +159,14 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="panel p-5 sm:p-6">
-          <div className="flex items-start justify-between gap-4 border-b border-rule pb-3">
-            <div>
-              <p className="type-small text-slate">Specimen</p>
-              <h2 className="type-subhead mt-0.5 text-ink">Agent Passport</h2>
-            </div>
+        <div className="panel">
+          <div className="panel-inner border-b border-rule pb-3">
+            <p className="type-small text-slate">Specimen</p>
+            <h2 className="type-subhead mt-0.5 text-ink">Agent Passport</h2>
             <span className="type-small text-seal">Contract values</span>
           </div>
 
-          <dl className="mt-4 divide-y divide-rule border-y border-rule">
+          <dl className="panel-inner divide-y divide-rule border-y border-rule pt-4">
             {SPECIMEN.map(([term, value]) => (
               <div
                 key={term}
@@ -180,21 +178,21 @@ export default function Home() {
             ))}
           </dl>
 
-          <div className="mt-4">
+          <div className="panel-inner border-t border-rule pt-3">
             <p className="type-small text-slate">key_id</p>
             <p className="mt-0.5 type-ui text-press">
               Assigned when the passport is issued
             </p>
           </div>
 
-          <div className="mt-4 border-t border-rule pt-3">
+          <div className="panel-inner border-t border-rule pt-3">
             <p className="type-small leading-relaxed text-slate">
               The public key is stored with the agent record. The private seed
               is wrapped with AES-256-GCM and never leaves the server envelope.
             </p>
           </div>
 
-          <p className="mt-4 border-t border-rule pt-3 type-small text-slate">
+          <p className="panel-inner border-t border-rule pt-3 type-small text-slate">
             A passport is a short-lived token. It authorises a call only when
             paired with an ed25519 signature over the exact request.
           </p>

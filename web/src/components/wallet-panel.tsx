@@ -112,9 +112,9 @@ export function WalletPanel({
   return (
     <section
       aria-labelledby="wallet-heading"
-      className="border border-rule bg-chalk p-4"
+      className="border border-rule bg-chalk"
     >
-      <div className="flex items-baseline justify-between gap-3">
+      <div className="panel-inner flex items-baseline justify-between gap-3">
         <div>
           <p className="type-small text-slate">Treasury wallet</p>
           <h3 id="wallet-heading" className="type-ui font-medium text-ink">
@@ -130,17 +130,19 @@ export function WalletPanel({
         </button>
       </div>
 
-      <p
-        data-testid="treasury-balance"
-        className="nums mt-3 font-serif text-[28px] leading-none text-ink"
-      >
-        {balance !== null ? formatMoney(balance, currency) : "Not read"}
-      </p>
-      <p className="mt-1 type-small text-slate">
-        Spendable balance
-      </p>
+      <div className="border-t border-rule panel-inner">
+        <p
+          data-testid="treasury-balance"
+          className="nums font-serif text-[28px] leading-none text-ink"
+        >
+          {balance !== null ? formatMoney(balance, currency) : "Not read"}
+        </p>
+        <p className="mt-1 type-small text-slate">
+          Spendable balance
+        </p>
+      </div>
 
-      <dl className="mt-3 border-t border-rule pt-3">
+      <dl className="panel-inner border-t border-rule">
         <div className="flex items-baseline justify-between gap-3">
           <dt className="type-small text-slate">All agent wallets</dt>
           <dd data-testid="treasury-total" className="nums text-right type-small">
@@ -157,7 +159,7 @@ export function WalletPanel({
         </div>
       </dl>
 
-      <div className="mt-2 space-y-3 border-t border-rule pt-3">
+      <div className="border-t border-rule panel-inner space-y-3">
         <Usage
           label="Daily spend"
           spent={spentDaily}
@@ -172,7 +174,7 @@ export function WalletPanel({
         />
       </div>
 
-      <form onSubmit={submit} className="mt-3 border-t border-rule pt-3">
+      <form onSubmit={submit} className="panel-inner border-t border-rule">
         <label htmlFor="top-up-amount" className="type-small text-slate">
           Top up amount ({currency})
         </label>
@@ -200,7 +202,7 @@ export function WalletPanel({
       </form>
 
       {localError || error ? (
-        <p role="alert" className="mt-2 type-small text-seal">
+        <p role="alert" className="panel-inner border-t border-rule type-small text-seal">
           {localError ?? error}
         </p>
       ) : null}

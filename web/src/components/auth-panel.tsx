@@ -81,20 +81,18 @@ export function AuthPanel({
             {heading.blurb}
           </p>
 
-          <div className="panel mt-6 p-5 sm:p-6">{children}</div>
+          <div className="panel mt-6 panel-inner">{children}</div>
         </section>
 
         <aside className="hidden lg:block">
-          <div className="panel p-5">
-            <div className="flex items-baseline justify-between gap-4 border-b border-rule pb-3">
-              <div>
-                <p className="type-small text-slate">Specimen</p>
-                <p className="type-subhead mt-0.5 text-ink">Agent Passport</p>
-              </div>
+          <div className="panel">
+            <div className="panel-inner border-b border-rule pb-3">
+              <p className="type-small text-slate">Specimen</p>
+              <p className="type-subhead mt-0.5 text-ink">Agent Passport</p>
               <span className="type-small text-seal">Contract values</span>
             </div>
 
-            <dl className="mt-4 divide-y divide-rule border-y border-rule">
+            <dl className="panel-inner divide-y divide-rule border-y border-rule pt-4">
               {SPECIMEN_ROWS.map(([term, value]) => (
                 <div
                   key={term}
@@ -106,7 +104,7 @@ export function AuthPanel({
               ))}
             </dl>
 
-            <div className="mt-4 border-t border-rule pt-3">
+            <div className="panel-inner border-t border-rule pt-3">
               <p className="type-small leading-relaxed text-slate">
                 The public key is stored with the agent record. The private seed
                 is wrapped with AES-256-GCM and never leaves the server
@@ -114,7 +112,7 @@ export function AuthPanel({
               </p>
             </div>
 
-            <p className="mt-4 border-t border-rule pt-3 type-small leading-relaxed text-slate">
+            <p className="panel-inner border-t border-rule pt-3 type-small leading-relaxed text-slate">
               A passport is a short-lived token. It authorises a call only when
               paired with an ed25519 signature over the exact method, path,
               query, and body digest.

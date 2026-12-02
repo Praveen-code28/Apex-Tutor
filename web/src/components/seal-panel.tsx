@@ -190,7 +190,7 @@ export function SealPanel({
       aria-labelledby="seal-heading"
       className="seal-surface min-h-[240px] border-2 border-seal p-5 sm:min-h-[260px] sm:p-6"
     >
-      <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_112px] sm:items-center">
+      <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_112px] sm:items-start">
         <div className="min-w-0">
           <p className="type-small text-slate">Human approval</p>
 
@@ -227,7 +227,7 @@ export function SealPanel({
           </p>
         </div>
 
-        <div className="justify-self-end">
+        <div className="justify-self-end self-start">
           <Disc phase={phase} />
         </div>
       </div>
@@ -242,14 +242,14 @@ export function SealPanel({
       ) : null}
 
       {phase === "armed" || phase === "failed" ? (
-        <div className="mt-4">
+        <div className="mt-4 space-y-3">
           {renderFacts(
             context?.action ?? "e2b_code_executor",
             debitLabel ?? "Set by the treasury",
           )}
 
           {preview ? (
-            <div className="mt-3">
+            <div>
               <div className="flex items-center justify-between gap-3">
                 <span className="type-small text-slate">Code preview</span>
                 <button
@@ -271,11 +271,11 @@ export function SealPanel({
             </div>
           ) : null}
 
-          <p className="mt-3 type-small text-slate">
+          <p className="type-small text-slate">
             Signed in with a passkey as {ownerFirstName}.
           </p>
 
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2">
             <button
               type="button"
               data-testid="seal-approve"
@@ -299,14 +299,16 @@ export function SealPanel({
       ) : null}
 
       {phase === "sealed" ? (
-        <p className="mt-4 flex items-center gap-2 border-t border-rule pt-3 type-small text-slate">
-          <span aria-hidden className="size-1.5 border border-seal bg-seal" />
-          Status: <span className="text-ink">Sealed.</span>
-        </p>
+        <div className="mt-4 border-t border-rule pt-3">
+          <p className="flex items-center gap-2 type-small text-slate">
+            <span aria-hidden className="size-1.5 border border-seal bg-seal" />
+            Status: <span className="text-ink">Sealed.</span>
+          </p>
+        </div>
       ) : null}
 
       {phase === "settled" ? (
-        <div className="mt-4 border-t border-rule pt-3">
+        <div className="mt-4 border-t border-rule pt-3 space-y-2">
           {settledDebit !== null ? (
             <p
               key={`debit-${settledDebit}`}
@@ -321,20 +323,20 @@ export function SealPanel({
             </p>
           ) : null}
           {settledAfter ? (
-            <p className="nums mt-1 type-small text-slate">
+            <p className="nums type-small text-slate">
               Debited. Balance {settledAfter}.
             </p>
           ) : null}
-          <p className="mt-1 flex items-center gap-2 type-small text-slate">
+          <p className="flex items-center gap-2 type-small text-slate">
             <span aria-hidden className="size-1.5 border border-seal bg-seal" />
             Status: <span className="text-ink">Settled.</span>
           </p>
           {entry ? (
-            <div className="mt-2">
+            <div className="space-y-1">
               <p className="type-small text-ink">
                 Entry #{entry.sequence} is in the chain.
               </p>
-              <p className="nums mt-0.5 break-all type-small text-slate">
+              <p className="nums break-all type-small text-slate">
                 {entry.entry_hash}
               </p>
             </div>
@@ -343,14 +345,13 @@ export function SealPanel({
       ) : null}
 
       {phase === "rejected" ? (
-        <div className="mt-4">{renderFacts("e2b_code_executor", "Declined")}</div>
-      ) : null}
-
-      {phase === "rejected" ? (
-        <p className="mt-4 flex items-center gap-2 border-t border-rule pt-3 type-small text-slate">
-          <span aria-hidden className="size-1.5 border border-slate" />
-          Status: <span className="text-ink">Rejected.</span>
-        </p>
+        <div className="mt-4 space-y-3">
+          {renderFacts("e2b_code_executor", "Declined")}
+          <p className="flex items-center gap-2 type-small text-slate border-t border-rule pt-3">
+            <span aria-hidden className="size-1.5 border border-slate" />
+            Status: <span className="text-ink">Rejected.</span>
+          </p>
+        </div>
       ) : null}
 
       {phase === "failed" ? (

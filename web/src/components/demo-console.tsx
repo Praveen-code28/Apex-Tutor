@@ -1017,11 +1017,7 @@ export function DemoConsole({
                   onClick={() => void selectThread(thread.thread_id)}
                   aria-pressed={active}
                   title={thread.thread_id}
-                  className={`inline-flex min-w-0 max-w-full items-baseline border-b pb-0.5 type-small transition-colors ${
-                    active
-                      ? "border-press text-press"
-                      : "border-rule text-slate hover:border-slate hover:text-ink"
-                  }`}
+                  className={`thread-btn ${active ? "" : "hover:border-slate hover:text-ink"}`}
                 >
                   <span className="truncate">{thread.agent_name}</span>
                   <span className="shrink-0 text-slate">

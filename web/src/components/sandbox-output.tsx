@@ -56,9 +56,9 @@ export function SandboxOutput({
     <section
       data-testid="sandbox-output"
       aria-labelledby="sandbox-heading"
-      className="flex min-h-[140px] flex-col border border-rule bg-chalk p-4"
+      className="border border-rule bg-chalk"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
+      <div className="panel-inner flex flex-wrap items-baseline justify-between gap-2">
         <h3 id="sandbox-heading" className="type-ui font-medium text-ink">
           Sandbox output
         </h3>
@@ -71,7 +71,7 @@ export function SandboxOutput({
         </span>
       </div>
 
-      <div className="mt-2 min-h-0 flex-1">
+      <div className="border-t border-rule panel-inner space-y-2">
         {!state && !threadId ? (
           <p className="type-small text-slate">
             Output appears here after the sandbox runs. E2B provides the
