@@ -901,6 +901,8 @@ export function DemoConsole({
   const context = interrupt?.context ?? state?.hitl_context ?? null;
   const code = readCode(context, state);
   const stage = stageIndex(state, phase);
+  const decisionPending =
+    phase === "armed" || busy === "approve" || busy === "reject";
 
   const statusSummary = useMemo(() => {
     if (connection === "error") {
@@ -940,8 +942,13 @@ export function DemoConsole({
             type="button"
             data-testid="workflow-start"
             onClick={() => void onStart()}
-            disabled={!agentId || busy === "start"}
-            className="btn btn-primary"
+            disabled={!agentId || busy === "start" || decisionPending}
+            title={
+              decisionPending
+                ? "Decide the pending request before starting another workflow."
+                : undefined
+            }
+            className="btn btn-primary disabled:cursor-not-allowed"
           >
             {busy === "start" ? "Starting" : "Start workflow"}
           </button>

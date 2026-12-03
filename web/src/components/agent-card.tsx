@@ -95,12 +95,12 @@ export function AgentCard({ agent }: { agent: Agent }) {
 
       <div className="mt-3 flex items-center gap-2 border border-rule bg-ink/5 px-2.5 py-1.5">
         <code
-          className="min-w-0 flex-1 truncate type-ui text-press"
+          className="min-w-0 flex-1 break-all type-ui text-press"
           title={agent.key_id}
         >
           {agent.key_id}
         </code>
-        <CopyButton value={agent.key_id} label="Key" />
+        <CopyButton value={agent.key_id} label="Key" className="shrink-0" />
       </div>
 
       <dl className="mt-3 divide-y divide-rule border-y border-rule">

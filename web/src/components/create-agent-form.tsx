@@ -243,7 +243,7 @@ export function CreateAgentForm() {
 
       <div>
         <span className="type-small text-slate">Spend ceilings</span>
-        <div className="mt-1 grid grid-cols-3 gap-2">
+        <div className="mt-1 grid gap-2 sm:grid-cols-3">
           {[
             { id: "per-tx", label: "Per tx", value: perTx, set: setPerTx },
             { id: "daily", label: "Daily", value: daily, set: setDaily },

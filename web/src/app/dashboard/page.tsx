@@ -112,34 +112,71 @@ export default async function DashboardPage() {
         </div>
 
         <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_350px] lg:items-start">
-          <div className="min-w-0">
-            {items.length === 0 ? (
-              <div className="border border-dashed border-rule panel-inner text-center">
-                <p className="type-ui font-medium text-ink">No agents yet</p>
-                <p className="mx-auto mt-2 max-w-sm type-small text-slate">
-                  Mint your first Agent Passport to generate an ed25519 keypair,
-                  record its scopes, and set treasury ceilings. The private seed
-                  is wrapped server-side and never leaves the encrypted
-                  envelope.
-                </p>
-                <p className="mt-4 type-small text-slate">
-                  Use the form on the right.
-                </p>
+          <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6">
+            <div className="order-1 min-w-0">
+              {items.length === 0 ? (
+                <div className="border border-dashed border-rule panel-inner text-center">
+                  <p className="type-ui font-medium text-ink">No agents yet</p>
+                  <p className="mx-auto mt-2 max-w-sm type-small text-slate">
+                    Mint your first Agent Passport to generate an ed25519
+                    keypair, record its scopes, and set treasury ceilings. The
+                    private seed is wrapped server-side and never leaves the
+                    encrypted envelope.
+                  </p>
+                  <p className="mt-4 type-small text-slate">
+                    Use the form on the right.
+                  </p>
+                </div>
+              ) : (
+                <div
+                  className={`grid gap-4 ${
+                    items.length > 1 ? "sm:grid-cols-2" : ""
+                  }`}
+                >
+                  {items.map((agent) => (
+                    <AgentCard key={agent.id} agent={agent} />
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div
+              id="session"
+              className="order-3 panel-wash scroll-mt-16"
+            >
+              <div className="panel-inner">
+                <h3 className="type-ui font-medium text-ink">Session</h3>
+                <dl className="mt-3 grid gap-x-8 sm:grid-cols-2">
+                  <div className="flex items-baseline justify-between gap-3 border-b border-rule py-2">
+                    <dt className="type-small text-slate">Passkeys</dt>
+                    <dd className="nums type-small text-ink">
+                      {me.credential_count}
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-3 border-b border-rule py-2">
+                    <dt className="type-small text-slate">Last login</dt>
+                    <dd className="nums truncate text-right type-small text-ink">
+                      {formatDateTime(me.user.last_login_at, "never")}
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-3 border-b border-rule py-2">
+                    <dt className="type-small text-slate">Member since</dt>
+                    <dd className="nums truncate text-right type-small text-ink">
+                      {formatDateTime(me.user.created_at)}
+                    </dd>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-3 border-b border-rule py-2">
+                    <dt className="type-small text-slate">Cookie</dt>
+                    <dd className="type-small text-ink">
+                      HttpOnly, SameSite=Lax
+                    </dd>
+                  </div>
+                </dl>
               </div>
-            ) : (
-              <div
-                className={`grid gap-4 ${
-                  items.length > 1 ? "sm:grid-cols-2" : ""
-                }`}
-              >
-                {items.map((agent) => (
-                  <AgentCard key={agent.id} agent={agent} />
-                ))}
-              </div>
-            )}
+            </div>
           </div>
 
-          <aside className="space-y-6">
+          <aside className="order-2">
             <div id="mint" className="panel scroll-mt-16">
               <div className="panel-inner">
                 <h3 className="type-ui font-medium text-ink">
@@ -152,38 +189,6 @@ export default async function DashboardPage() {
                 <div className="mt-4">
                   <CreateAgentForm />
                 </div>
-              </div>
-            </div>
-
-            <div id="session" className="panel-wash scroll-mt-16">
-              <div className="panel-inner">
-                <h3 className="type-ui font-medium text-ink">Session</h3>
-                <dl className="mt-3 divide-y divide-rule border-t border-rule">
-                  <div className="flex items-baseline justify-between gap-3 py-2">
-                    <dt className="type-small text-slate">Passkeys</dt>
-                    <dd className="nums type-small text-ink">
-                      {me.credential_count}
-                    </dd>
-                  </div>
-                  <div className="flex items-baseline justify-between gap-3 py-2">
-                    <dt className="type-small text-slate">Last login</dt>
-                    <dd className="nums truncate text-right type-small text-ink">
-                      {formatDateTime(me.user.last_login_at, "never")}
-                    </dd>
-                  </div>
-                  <div className="flex items-baseline justify-between gap-3 py-2">
-                    <dt className="type-small text-slate">Member since</dt>
-                    <dd className="nums truncate text-right type-small text-ink">
-                      {formatDateTime(me.user.created_at)}
-                    </dd>
-                  </div>
-                  <div className="flex items-baseline justify-between gap-3 py-2">
-                    <dt className="type-small text-slate">Cookie</dt>
-                    <dd className="type-small text-ink">
-                      HttpOnly, SameSite=Lax
-                    </dd>
-                  </div>
-                </dl>
               </div>
             </div>
           </aside>

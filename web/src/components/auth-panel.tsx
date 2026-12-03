@@ -41,7 +41,7 @@ export function AuthPanel({
   return (
     <main id="main" className="flex min-h-dvh flex-col">
       <header className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-4 border-b border-rule px-5 py-4 sm:px-8">
-        <Link href="/" className="tap min-w-0">
+        <Link href="/" className="tap min-w-0 flex-col items-start">
           <span className="block type-ui font-medium tracking-tight text-ink">
             AegisPass
           </span>

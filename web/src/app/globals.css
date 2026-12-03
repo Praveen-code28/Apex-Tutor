@@ -403,10 +403,36 @@ a {
   color: var(--ink);
 }
 
+/* --- Ledger density ----------------------------------------------------- */
+
+.ledger-panel {
+  --ledger-row-size: 0.75rem;
+  --ledger-row-pad: 0.75rem;
+}
+
+@media (min-width: 1024px) {
+  .ledger-panel {
+    --ledger-row-size: 0.8125rem;
+  }
+}
+
+.ledger-panel:has(.ledger-density-toggle:checked) {
+  --ledger-row-size: 0.75rem;
+  --ledger-row-pad: 0.5rem;
+}
+
+.ledger-panel [data-testid="ledger-row"] {
+  padding-top: var(--ledger-row-pad);
+  padding-bottom: var(--ledger-row-pad);
+}
+
+.ledger-panel [data-testid="ledger-row"] .type-small {
+  font-size: var(--ledger-row-size);
+}
+
 /* --- Pointer targets ----------------------------------------------------
-   Text actions stay visually quiet, but touch pointers get a larger hit area
-   than the 12px label suggests. The pseudo-element is transparent and does
-   not change layout. */
+   Text actions stay visually quiet, but touch pointers get a 44x44 hit area.
+   Inline-flex keeps the target box honest without moving the label. */
 
 @media (pointer: coarse) {
   .btn,
@@ -416,11 +442,14 @@ a {
 
   .tap {
     position: relative;
+    display: inline-flex;
+    min-height: 44px;
+    min-width: 44px;
+    align-items: center;
+    justify-content: center;
   }
 
-  .tap::after {
-    content: "";
-    position: absolute;
-    inset: -6px;
+  summary.tap {
+    display: list-item;
   }
 }

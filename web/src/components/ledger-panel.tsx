@@ -61,7 +61,7 @@ export function LedgerPanel({
   return (
     <section
       aria-labelledby="ledger-heading"
-      className="flex min-h-0 flex-col border border-rule bg-chalk"
+      className="ledger-panel flex min-h-0 flex-col border border-rule bg-chalk"
     >
       <div className="panel-inner flex flex-wrap items-baseline justify-between gap-2">
         <div>
@@ -70,7 +70,17 @@ export function LedgerPanel({
             {total} {total === 1 ? "entry" : "entries"}
           </h3>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          {entries.length > 0 ? (
+            <label className="tap flex cursor-pointer items-center gap-1.5 type-small text-slate">
+              <input
+                type="checkbox"
+                className="ledger-density-toggle size-3 accent-[var(--press)]"
+                aria-label="Use compact ledger rows"
+              />
+              Compact
+            </label>
+          ) : null}
           <button
             type="button"
             onClick={onToggleLive}

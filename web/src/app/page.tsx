@@ -87,7 +87,7 @@ export default function Home() {
   return (
     <main id="main" className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col px-5 pb-10 sm:px-8">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-rule py-4">
-        <Link href="/" className="tap min-w-0">
+        <Link href="/" className="tap min-w-0 flex-col items-start">
           <span className="block type-ui font-medium tracking-tight text-ink">
             AegisPass
           </span>
