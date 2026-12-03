@@ -41,7 +41,7 @@ export function AuthPanel({
   return (
     <main id="main" className="flex min-h-dvh flex-col">
       <header className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-4 border-b border-rule px-5 py-4 sm:px-8">
-        <Link href="/" className="min-w-0">
+        <Link href="/" className="tap min-w-0">
           <span className="block type-ui font-medium tracking-tight text-ink">
             AegisPass
           </span>
@@ -56,7 +56,7 @@ export function AuthPanel({
         >
           <Link
             href="/"
-            className="text-slate transition-colors hover:text-ink"
+            className="tap text-slate transition-colors hover:text-ink"
           >
             Overview
           </Link>
@@ -64,15 +64,15 @@ export function AuthPanel({
             href={API_DOCS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden text-slate transition-colors hover:text-ink sm:inline"
+            className="tap hidden text-slate transition-colors hover:text-ink sm:inline"
           >
             API docs
           </a>
         </nav>
       </header>
 
-      <div className="mx-auto grid w-full max-w-[1120px] flex-1 items-center gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-14 lg:py-12">
-        <section className="w-full max-w-md">
+      <div className="mx-auto grid w-full max-w-[1120px] flex-1 items-center gap-10 px-5 py-10 sm:px-8 lg:grid-cols-2 lg:gap-14 lg:py-12">
+        <section className="w-full max-w-[480px]">
           <p className="type-small text-slate">{heading.eyebrow}</p>
           <h1 className="type-display mt-2 max-w-[13ch] text-balance text-ink">
             {heading.title}
@@ -84,7 +84,7 @@ export function AuthPanel({
           <div className="panel mt-6 panel-inner">{children}</div>
         </section>
 
-        <aside className="hidden lg:block">
+        <aside className="hidden lg:ml-auto lg:block lg:w-full lg:max-w-[480px]">
           <div className="panel">
             <div className="panel-inner border-b border-rule pb-3">
               <p className="type-small text-slate">Specimen</p>

@@ -43,10 +43,10 @@ export function WorkflowStage({
                 <span
                   aria-hidden
                   className={`type-small transition-colors ${
-                    active ? "text-ink" : "text-rule"
+                    active ? "text-ink" : "text-slate"
                   }`}
                 >
-                  \u2192
+                  {"\u2192"}
                 </span>
               ) : null}
               {active && (

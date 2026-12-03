@@ -10,7 +10,8 @@ import type { AuditLogEntry } from "@/lib/types";
  *
  * A newly observed deduction gets one wash and one drawn thread. The ledger is
  * append-only because a Postgres trigger rejects UPDATE and DELETE, which is
- * stated in the panel rather than implied.
+ * stated in the panel rather than implied. The list is bounded so the record
+ * cannot push the rest of the desk off the page; it scrolls and says so.
  */
 export function LedgerPanel({
   entries,
@@ -31,6 +32,7 @@ export function LedgerPanel({
 }) {
   const previousNewest = useRef<string | null>(null);
   const initialised = useRef(false);
+  const listRef = useRef<HTMLUListElement | null>(null);
   const [enteredId, setEnteredId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -38,6 +40,10 @@ export function LedgerPanel({
       entries.find((entry) => entry.event_type === "treasury.deduction") ?? null;
 
     if (!initialised.current) {
+      // Wait for the first real payload. The initial render is empty while the
+      // fetch is in flight; treating that as "no previous deduction" would
+      // replay the newest historical row as if it had just been written.
+      if (entries.length === 0) return;
       initialised.current = true;
       previousNewest.current = newest?.id ?? null;
       return;
@@ -46,6 +52,7 @@ export function LedgerPanel({
     if (newest && newest.id !== previousNewest.current) {
       previousNewest.current = newest.id;
       setEnteredId(newest.id);
+      listRef.current?.scrollTo({ top: 0 });
       const timer = window.setTimeout(() => setEnteredId(null), 1200);
       return () => window.clearTimeout(timer);
     }
@@ -69,14 +76,14 @@ export function LedgerPanel({
             onClick={onToggleLive}
             aria-pressed={live}
             aria-label={live ? "Pause live updates" : "Resume live updates"}
-            className="type-small text-press underline-offset-4 hover:underline"
+            className="tap type-small text-press underline-offset-4 hover:underline"
           >
             {live ? "Live" : "Paused"}
           </button>
           <button
             type="button"
             onClick={onRefresh}
-            className="type-small text-press underline-offset-4 hover:underline"
+            className="tap type-small text-press underline-offset-4 hover:underline"
           >
             Refresh
           </button>
@@ -88,19 +95,29 @@ export function LedgerPanel({
       </p>
 
       {error ? (
-        <p role="alert" className="panel-inner border-t border-rule type-small text-seal">
+        <p
+          role="alert"
+          className="panel-inner border-t border-rule type-small text-seal"
+        >
           {error}
         </p>
       ) : null}
 
       {loading ? (
-        <p className="panel-inner border-t border-rule type-small text-slate">Reading the ledger.</p>
+        <p className="panel-inner border-t border-rule type-small text-slate">
+          Reading the ledger.
+        </p>
       ) : entries.length === 0 ? (
         <p className="panel-inner border-t border-rule type-small text-slate">
           No ledger entries yet. Start a workflow to write the first row.
         </p>
       ) : (
-        <ul className="border-t border-rule">
+        <ul
+          ref={listRef}
+          tabIndex={0}
+          aria-label="Audit ledger entries"
+          className="max-h-[420px] overflow-y-auto border-t border-rule"
+        >
           {entries.map((entry) => {
             const deduction = entry.event_type === "treasury.deduction";
             const amount =
@@ -117,21 +134,25 @@ export function LedgerPanel({
                 data-testid="ledger-row"
                 data-event-type={entry.event_type}
                 data-deduction={deduction ? "true" : undefined}
-                className={`border-b border-rule py-3 last:border-b-0 ${
+                className={`border-b border-rule px-4 py-3 last:border-b-0 sm:px-5 ${
                   enteredId === entry.id ? "ledger-entry-new" : ""
                 }`}
               >
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                  <span className="nums type-small text-slate shrink-0">
+                  <span className="nums type-small shrink-0 text-slate">
                     #{entry.sequence}
                   </span>
-                  <span className="type-small text-ink shrink-0">{entry.event_type}</span>
+                  <span className="type-small shrink-0 text-ink">
+                    {entry.event_type}
+                  </span>
                   {entry.outcome !== "allow" ? (
-                    <span className="type-small text-seal shrink-0">{entry.outcome}</span>
+                    <span className="type-small shrink-0 text-seal">
+                      {entry.outcome}
+                    </span>
                   ) : null}
                   <span
                     data-testid={deduction ? "ledger-deduction" : undefined}
-                    className="nums type-small text-ink ml-auto"
+                    className="nums ml-auto type-small text-ink"
                   >
                     {amount}
                   </span>
@@ -152,7 +173,9 @@ export function LedgerPanel({
                     className="nums type-small text-slate"
                     title={`prev ${entry.prev_hash ?? "genesis"} / entry ${entry.entry_hash}`}
                   >
-                    {entry.prev_hash ? `${entry.prev_hash.slice(0, 8)}…` : "genesis"}
+                    {entry.prev_hash
+                      ? `${entry.prev_hash.slice(0, 8)}…`
+                      : "genesis"}
                     {" / "}
                     {entry.entry_hash.slice(0, 8)}…
                   </span>
@@ -165,6 +188,13 @@ export function LedgerPanel({
           })}
         </ul>
       )}
+
+      {entries.length > 0 && total > entries.length ? (
+        <p className="panel-inner border-t border-rule type-small text-slate">
+          Showing the newest {entries.length} of {total}. Scroll the list for
+          older entries.
+        </p>
+      ) : null}
     </section>
   );
 }

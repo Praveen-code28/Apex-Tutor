@@ -911,7 +911,7 @@ export function DemoConsole({
 
   return (
     <section aria-label="Approval demo" className="pt-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="flex flex-wrap items-end gap-3">
         <div className="flex min-w-0 flex-wrap items-end gap-3">
           <div>
             <label htmlFor="demo-agent" className="type-small text-slate">
@@ -946,15 +946,16 @@ export function DemoConsole({
             {busy === "start" ? "Starting" : "Start workflow"}
           </button>
         </div>
-        <p
-          data-testid="workflow-status"
-          role="status"
-          aria-live="polite"
-          className="max-w-[420px] type-small text-slate"
-        >
-          {statusSummary}
-        </p>
       </div>
+
+      <p
+        data-testid="workflow-status"
+        role="status"
+        aria-live="polite"
+        className="mt-2 max-w-[62ch] type-small text-slate"
+      >
+        {statusSummary}
+      </p>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start lg:gap-6">
         <div className="flex min-w-0 flex-col gap-4">
@@ -990,16 +991,19 @@ export function DemoConsole({
             onTopUp={(minor) => void onTopUp(minor)}
             onRefresh={onRefreshWallet}
           />
-          <LedgerPanel
-            entries={ledger}
-            total={ledgerTotal}
-            loading={ledgerLoading}
-            error={ledgerError}
-            live={ledgerLive}
-            onToggleLive={() => setLedgerLive((value) => !value)}
-            onRefresh={() => void loadLedger()}
-          />
         </div>
+      </div>
+
+      <div className="mt-4">
+        <LedgerPanel
+          entries={ledger}
+          total={ledgerTotal}
+          loading={ledgerLoading}
+          error={ledgerError}
+          live={ledgerLive}
+          onToggleLive={() => setLedgerLive((value) => !value)}
+          onRefresh={() => void loadLedger()}
+        />
       </div>
 
       <div className="mt-4 border-t border-rule pt-3">
@@ -1017,7 +1021,7 @@ export function DemoConsole({
                   onClick={() => void selectThread(thread.thread_id)}
                   aria-pressed={active}
                   title={thread.thread_id}
-                  className={`thread-btn ${active ? "" : "hover:border-slate hover:text-ink"}`}
+                  className={`thread-btn tap ${active ? "" : "hover:border-slate hover:text-ink"}`}
                 >
                   <span className="truncate">{thread.agent_name}</span>
                   <span className="shrink-0 text-slate">
@@ -1031,7 +1035,7 @@ export function DemoConsole({
           <button
             type="button"
             onClick={() => void loadThreads()}
-            className="type-small text-press underline-offset-4 hover:underline"
+            className="tap type-small text-press underline-offset-4 hover:underline"
           >
             Refresh threads
           </button>
@@ -1045,7 +1049,7 @@ export function DemoConsole({
 
         {transitions.length > 0 ? (
           <details className="mt-3">
-            <summary className="cursor-pointer type-small text-slate">
+            <summary className="tap cursor-pointer type-small text-slate">
               Recent transitions ({transitions.length})
             </summary>
             <ul className="mt-2 max-h-48 overflow-y-auto border-t border-rule">

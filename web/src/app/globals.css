@@ -226,6 +226,13 @@ a {
   opacity: 0.55;
 }
 
+/* Three ceilings share a narrow column. The default 12px inline padding
+   clips a five-figure amount, so this variant trades padding for digits. */
+.field-tight {
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
 /* --- Surfaces ----------------------------------------------------------- */
 
 .panel {
@@ -394,4 +401,26 @@ a {
 .thread-btn:not([aria-pressed="true"]):hover {
   border-color: var(--slate);
   color: var(--ink);
+}
+
+/* --- Pointer targets ----------------------------------------------------
+   Text actions stay visually quiet, but touch pointers get a larger hit area
+   than the 12px label suggests. The pseudo-element is transparent and does
+   not change layout. */
+
+@media (pointer: coarse) {
+  .btn,
+  .field {
+    min-height: 44px;
+  }
+
+  .tap {
+    position: relative;
+  }
+
+  .tap::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
 }

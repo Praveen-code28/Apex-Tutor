@@ -45,7 +45,7 @@ export default async function DashboardPage() {
           <div className="min-w-0">
             <Link
               href="/"
-              className="type-small text-slate transition-colors hover:text-ink"
+              className="tap type-small text-slate transition-colors hover:text-ink"
             >
               AegisPass
             </Link>
@@ -62,7 +62,7 @@ export default async function DashboardPage() {
                 href={API_DOCS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="type-small text-press underline-offset-4 hover:underline"
+                className="tap type-small text-press underline-offset-4 hover:underline"
               >
                 API docs
               </a>
@@ -81,7 +81,7 @@ export default async function DashboardPage() {
               <a
                 key={section.href}
                 href={section.href}
-                className="type-small text-press underline-offset-4 hover:underline"
+                className="tap type-small text-press underline-offset-4 hover:underline"
               >
                 {section.label}
               </a>
@@ -127,7 +127,11 @@ export default async function DashboardPage() {
                 </p>
               </div>
             ) : (
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div
+                className={`grid gap-4 ${
+                  items.length > 1 ? "sm:grid-cols-2" : ""
+                }`}
+              >
                 {items.map((agent) => (
                   <AgentCard key={agent.id} agent={agent} />
                 ))}

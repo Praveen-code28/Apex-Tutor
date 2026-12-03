@@ -28,7 +28,7 @@ export function LogoutButton() {
       type="button"
       onClick={onClick}
       disabled={busy}
-      className="border border-rule px-3 py-1.5 type-small text-slate transition-colors hover:border-seal hover:text-seal disabled:opacity-50"
+      className="tap border border-rule px-3 py-1.5 type-small text-slate transition-colors hover:border-seal hover:text-seal disabled:opacity-50"
     >
       {busy ? "Signing out" : "Sign out"}
     </button>

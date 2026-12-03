@@ -124,7 +124,7 @@ export function WalletPanel({
         <button
           type="button"
           onClick={onRefresh}
-          className="type-small text-press underline-offset-4 hover:underline"
+          className="tap type-small text-press underline-offset-4 hover:underline"
         >
           Refresh
         </button>

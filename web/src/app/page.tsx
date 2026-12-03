@@ -35,6 +35,10 @@ const LEDGER_FACTS = [
     body: "The treasury writes the deduction before the sandbox starts. An approval is a recorded transaction, not a promise.",
   },
   {
+    term: "Atomic writes",
+    body: "The balance change and the audit row are written in one transaction. A debit cannot land without its record.",
+  },
+  {
     term: "Append-only by trigger",
     body: "The audit table rejects UPDATE and DELETE with a PostgreSQL trigger. Entries are not edited after the fact.",
   },
@@ -83,7 +87,7 @@ export default function Home() {
   return (
     <main id="main" className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col px-5 pb-10 sm:px-8">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-rule py-4">
-        <Link href="/" className="min-w-0">
+        <Link href="/" className="tap min-w-0">
           <span className="block type-ui font-medium tracking-tight text-ink">
             AegisPass
           </span>
@@ -96,13 +100,13 @@ export default function Home() {
           aria-label="Page sections"
           className="hidden items-center gap-5 type-small text-slate md:flex"
         >
-          <a href="#order" className="transition-colors hover:text-ink">
+          <a href="#order" className="tap transition-colors hover:text-ink">
             How it works
           </a>
-          <a href="#ledger" className="transition-colors hover:text-ink">
+          <a href="#ledger" className="tap transition-colors hover:text-ink">
             Ledger
           </a>
-          <a href="#runtime" className="transition-colors hover:text-ink">
+          <a href="#runtime" className="tap transition-colors hover:text-ink">
             Runtime
           </a>
         </nav>
@@ -112,13 +116,13 @@ export default function Home() {
             href={API_DOCS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden text-slate transition-colors hover:text-ink sm:inline"
+            className="tap hidden text-slate transition-colors hover:text-ink sm:inline"
           >
             API docs
           </a>
           <Link
             href="/login"
-            className="border border-rule px-3 py-1.5 text-ink transition-colors hover:border-slate"
+            className="tap border border-rule px-3 py-1.5 text-ink transition-colors hover:border-slate"
           >
             Sign in
           </Link>
@@ -289,7 +293,7 @@ export default function Home() {
             href={API_READY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="type-small text-press underline-offset-4 hover:underline"
+            className="tap type-small text-press underline-offset-4 hover:underline"
           >
             Check API readiness
           </a>

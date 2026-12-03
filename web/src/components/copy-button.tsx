@@ -35,7 +35,7 @@ export function CopyButton({
     <button
       type="button"
       onClick={copy}
-      className={`border border-rule px-2.5 py-1 type-small text-slate transition-colors hover:border-slate hover:text-ink ${className}`}
+      className={`tap border border-rule px-2.5 py-1 type-small text-slate transition-colors hover:border-slate hover:text-ink ${className}`}
     >
       {copied ? "Copied" : label}
     </button>

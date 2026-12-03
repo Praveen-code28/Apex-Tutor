@@ -74,7 +74,7 @@ export function AgentCard({ agent }: { agent: Agent }) {
   }
 
   return (
-    <article className="flex flex-col border border-rule bg-chalk p-5">
+    <article className="flex min-w-0 flex-col border border-rule bg-chalk p-5">
       <div className="flex items-start justify-between gap-3 border-b border-rule pb-3">
         <div className="min-w-0">
           <h3 className="truncate type-subhead text-ink">{agent.name}</h3>

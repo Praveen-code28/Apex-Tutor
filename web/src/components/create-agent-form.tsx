@@ -177,7 +177,7 @@ export function CreateAgentForm() {
                 aria-pressed={active}
                 onClick={() => toggleScope(preset.scope)}
                 disabled={busy}
-                className={`border px-2.5 py-1 type-small transition-colors ${
+                className={`tap border px-2.5 py-1 type-small transition-colors ${
                   active
                     ? "border-ink bg-ink/5 text-ink"
                     : "border-rule text-slate hover:border-slate hover:text-ink"
@@ -268,7 +268,7 @@ export function CreateAgentForm() {
                 value={field.value}
                 onChange={(event) => field.set(event.target.value)}
                 disabled={busy}
-                className="field nums mt-1 px-2"
+                className="field field-tight nums mt-1"
               />
               <p className="mt-1 type-small text-slate">
                 {minorHint(field.value, currency)}

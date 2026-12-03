@@ -117,7 +117,7 @@ function Fact({
   return (
     <div className="min-w-0">
       <dt className="type-small text-slate">{term}</dt>
-      <dd className="nums mt-0.5 truncate type-ui text-ink">{value}</dd>
+      <dd className="nums mt-0.5 break-words type-ui text-ink">{value}</dd>
     </div>
   );
 }
@@ -190,7 +190,7 @@ export function SealPanel({
       aria-labelledby="seal-heading"
       className="seal-surface min-h-[240px] border-2 border-seal p-5 sm:min-h-[260px] sm:p-6"
     >
-      <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_112px] sm:items-start">
+      <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_120px] sm:items-start">
         <div className="min-w-0">
           <p className="type-small text-slate">Human approval</p>
 
@@ -256,7 +256,7 @@ export function SealPanel({
                   type="button"
                   onClick={() => setShowFullCode((value) => !value)}
                   aria-expanded={showFullCode}
-                  className="type-small text-press underline-offset-4 hover:underline"
+                  className="tap type-small text-press underline-offset-4 hover:underline"
                 >
                   {showFullCode ? "Show less" : "Show full code"}
                 </button>
