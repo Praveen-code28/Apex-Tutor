@@ -31,3 +31,7 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 *.log
+coverage.xml
+
+# Windows reserved device name: a stray redirect target breaks `git add`.
+nul
