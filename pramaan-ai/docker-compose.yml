@@ -1,0 +1,133 @@
+name: apex-tutor
+
+# Defaults are development-safe: no cloud key is required, and if Ollama is
+# unreachable the API degrades to deterministic tutoring + hash embeddings.
+#
+# The API talks to the Supabase stack that runs on the Windows host, so the
+# demo order is: Ollama -> Supabase -> `docker compose up --build`.
+# If you would rather run a fully self-contained database, opt in to the
+# bundled `local-db` profile instead of Supabase:
+#   docker compose --profile local-db up --build
+services:
+  db:
+    # Optional bundled Postgres. Not started by default because Supabase owns
+    # port 54322; enable with `--profile local-db` when Supabase is not running.
+    profiles: ["local-db"]
+    image: pgvector/pgvector:pg16
+    container_name: apex-tutor-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+    ports:
+      - "${DB_PORT:-54322}:5432"
+    volumes:
+      - apex_tutor_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: apex-tutor-api
+    restart: unless-stopped
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      # Host Supabase Postgres. Override with `--profile local-db` +
+      # DATABASE_URL=postgresql://postgres:postgres@db:5432/postgres.
+      DATABASE_URL: ${DATABASE_URL:-postgresql://postgres:postgres@host.docker.internal:54322/postgres}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      AUTO_MIGRATE: "true"
+      AUTO_SEED: "true"
+
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      PRIMARY_LOCAL_MODEL: ${PRIMARY_LOCAL_MODEL:-qwen3.5:9b}
+      OLLAMA_CRITIC_MODEL: ${OLLAMA_CRITIC_MODEL:-}
+      OLLAMA_EMBEDDING_MODEL: ${OLLAMA_EMBEDDING_MODEL:-nomic-embed-text}
+      OLLAMA_THINK: ${OLLAMA_THINK:-false}
+      ALLOW_HASH_EMBEDDINGS: ${ALLOW_HASH_EMBEDDINGS:-true}
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      SARVAM_STT_MODEL: ${SARVAM_STT_MODEL:-saaras:v4}
+      SARVAM_TTS_MODEL: ${SARVAM_TTS_MODEL:-bulbul:v4-flash}
+      SARVAM_DEFAULT_SPEAKER: ${SARVAM_DEFAULT_SPEAKER:-simran_en_customer}
+    extra_hosts:
+      # Lets the container reach an Ollama daemon running on the host.
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${API_PORT:-8000}:8000"
+
+  ingest:
+    # One-shot embedding job: docker compose --profile tools run --rm ingest
+    profiles: ["tools"]
+    image: apex-tutor-backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://postgres:postgres@host.docker.internal:54322/postgres}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_EMBEDDING_MODEL: ${OLLAMA_EMBEDDING_MODEL:-nomic-embed-text}
+      ALLOW_HASH_EMBEDDINGS: ${ALLOW_HASH_EMBEDDINGS:-true}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: ["python", "-m", "scripts.ingest_curriculum", "--all"]
+    restart: "no"
+
+  ncert-ingest:
+    # Full NCERT corpus into pgvector:
+    # docker compose --profile tools run --rm ncert-ingest
+    profiles: ["tools"]
+    image: apex-tutor-backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://postgres:postgres@host.docker.internal:54322/postgres}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_EMBEDDING_MODEL: ${OLLAMA_EMBEDDING_MODEL:-nomic-embed-text}
+      ALLOW_HASH_EMBEDDINGS: ${ALLOW_HASH_EMBEDDINGS:-true}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data:/srv/apex-tutor/data:ro
+    command: ["python", "data/ingest_ncert_rag.py"]
+    restart: "no"
+
+  seed-demo:
+    # Learners, mastery history, attempt log and verifiable receipts:
+    # docker compose --profile tools run --rm seed-demo
+    profiles: ["tools"]
+    image: apex-tutor-backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql://postgres:postgres@host.docker.internal:54322/postgres}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_EMBEDDING_MODEL: ${OLLAMA_EMBEDDING_MODEL:-nomic-embed-text}
+      ALLOW_HASH_EMBEDDINGS: ${ALLOW_HASH_EMBEDDINGS:-true}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command: ["python", "scripts/seed_demo_dashboard.py"]
+    restart: "no"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        # Inlined into the browser bundle, so it must be reachable from the host.
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000/api/v1}
+    container_name: apex-tutor-web
+    restart: unless-stopped
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      - backend
+
+volumes:
+  apex_tutor_pgdata:

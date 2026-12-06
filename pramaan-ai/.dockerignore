@@ -1,0 +1,16 @@
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.ruff_cache
+**/.venv
+**/node_modules
+**/.next
+**/*.log
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+README.md
+docs
+frontend/.env.local

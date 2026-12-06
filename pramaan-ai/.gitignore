@@ -1,0 +1,39 @@
+# Node
+node_modules/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Runtime
+*.log
+.DS_Store
+Thumbs.db
+
+# Windows reserved device name: a stray redirect target breaks `git add`.
+nul
+
+# Large raw corpora (cloned/fetched separately; scripts live in data/)
+data/raw/
+
+# Supabase / local state
+supabase/.branches/
+supabase/.temp/
