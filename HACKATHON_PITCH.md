@@ -1,36 +1,49 @@
-# AegisPass — Hackathon Submission & Pitch Assets
+# Apex Tutor — Hackathon Submission & Pitch Assets
 
-AegisPass is an API gateway and treasury for autonomous agents. A human signs in with a passkey; an agent carries an Ed25519 Agent Passport; every agent call to the gateway is signed; every debit is written before the tool runs; every decision lands in an append-only, hash-chained ledger.
+Apex Tutor is a verifiable, zero-cost AI tutor. It keeps a live model of what a
+learner actually knows, refuses to leak answers, and mints a tamper-evident
+SHA-256 proof for every graded checkpoint. The entire loop — chat, adversarial
+judging, and embeddings — runs on one local GPU through Ollama. No API keys, no
+cloud bill, no learner data leaving the machine.
 
-This document contains the three submission assets:
+This document contains the four submission assets:
 
-1. a word-for-word 2:00 video script, timed to the live UI;
+1. a word-for-word 4:00 video script, timed to the live UI;
 2. the two-slide pitch deck, with exact slide copy and speaker notes;
-3. the live demo click-path, including pre-flight, recovery, and reset.
-
-Key technical claims are tied to the file that implements them in the evidence table at the end. The honest limitations are stated there too. Do not claim more than the table proves.
+3. the live demo click-path, including pre-flight, recovery, and reset;
+4. the claims-and-evidence table that binds every technical claim to the file
+   that implements it.
 
 ---
 
-## 1. The 2:00 video script
+## 1. The 4:00 video script
 
-**Recording setup:** 1440 × 900, 100% zoom, cursor visible. Pre-enrol the passkey, mint `Ledger Clerk`, and top the wallet to `USD 200.00` before recording. Record the dashboard in one continuous take; cut only between the landing page and the desk if needed. Read at about 155 words per minute; the script is about 310 words.
+**Recording setup:** 1440 × 900, 100% zoom, cursor visible. Open
+`http://localhost:3000/learn` before recording. Have the concept set to
+**Quadratic Equations**, and use a learner name of *Alex* so the receipt shows
+a readable owner. Keep the Docker stack up (`docker compose up --build -d`),
+Ollama warm, and the browser zoom at 100%.
 
-**Current-environment note:** the local host does not have the E2B Python package installed, so the sandbox refuses the run after the debit. That failure is part of the recording because it proves the ordering. On a host with E2B installed, keep the same structure and say “the debit landed before the code ran; here is the output.” Never claim a successful sandbox run you did not capture.
+Record the screen in one continuous take. The only cut allowed is between the
+Calibrate screen and the Studio screen. Read at roughly 150 words per minute;
+the script is about 600 words. **Do not claim anything the evidence table does
+not prove** — the limitations are stated honestly in Appendix B.
 
 | Time | On screen | Voice-over |
 |---|---|---|
-| 0:00 | Landing page, hero. Slow push toward “Identity and money for autonomous agents.” | The internet was built for humans: a browser, a password, a card, a click. An autonomous agent has none of those. It has a key, a budget, and a job to do. So how do you let it act without letting it run wild? |
-| 0:12 | Landing page, Agent Passport specimen. Highlight `alg EdDSA / Ed25519` and the signature sentence. | AegisPass is the API gateway and treasury for agents. A human signs in with a passkey. Each agent carries an Ed25519 Agent Passport. Every agent call is signed over the method, path, authority, and the query and body digest when present, and a stolen token alone is useless. |
-| 0:30 | Cut to the approval desk. Select `Ledger Clerk`, click **Start workflow**. | This is the approval desk. I start a workflow. LangGraph pauses at the human-in-the-loop node before any tool runs. The pending debit arrives here, with the code the agent wants to run and its price. |
-| 0:44 | Seal panel. Point at Agent, Tool `e2b_code_executor`, Debit `USD 5.00`, Balance now. Keep the code preview visible. | Ledger Clerk asks to execute in an E2B microVM. Approval debits five dollars from its wallet before the sandbox starts. Nothing has run yet. |
-| 0:55 | Click **Approve debit**. Hold on `Settled.` while the wallet changes `USD 200.00` → `USD 195.00`. Scroll the ledger to the new `treasury.deduction` row. | I approve. The treasury locks the wallet row, checks the per-transaction, daily, and monthly ceilings and the balance, then writes the debit and the audit entry in one transaction. Settled. Two hundred dollars becomes one ninety-five, and the row is already in the chain. |
-| 1:13 | Sandbox output panel. Highlight “The sandbox refused the run. The debit is already in the ledger.” | The sandbox refuses this run, because the local host has no E2B package. That is the ordering guarantee. The debit was written before execution, and the transaction commits after the tool returns, so the ledger carries the charge even when the tool fails. Deduct first, execute second. |
-| 1:32 | Audit ledger. Point at `prev_hash` / `entry_hash` and the line “Append-only. UPDATE and DELETE are rejected by a trigger.” | Every entry after the first carries the previous hash. A Postgres trigger rejects updates and deletes. Audit reads are owner-scoped. The ledger you see is the ledger you get. |
-| 1:44 | Click **Start workflow** again. Wait for `Approval required.`, then click **Reject request**. Hold on the rejected seal. | Now I start another run and reject it. No debit. No treasury row. The balance does not move. A refusal is a recorded decision, not a silent failure. |
-| 1:56 | Wide shot: rejected seal in front, the settled deduction row still visible above it. Cut to the AegisPass wordmark. | Yes or no, on the record. AegisPass. |
-
-**If you need to trim:** cut the clause “with the code the agent wants to run and its price” at 0:30 and “and the row is already in the chain” at 0:55. Do not cut the sandbox ordering beat; it is the security argument.
+| 0:00 | Calibrate screen. The heading: "What do you want to master today?" and the line "no grades, no pressure". | Most AI tutors tell a student whether an answer is right. They do not tell the student *why they keep getting it wrong*, and they leave no evidence that anything was learned. Apex Tutor fixes both. It maps your starting intuition, refuses to leak answers, and signs its own homework. |
+| 0:22 | Click **Next probe** to reach Probe 2. Drag the confidence slider to a low value. | Three questions, and a confidence slider on each one. The slider is the point: we are not asking what you know, we are asking how sure you are, so we can measure calibration later. |
+| 0:38 | Type the learner name, click **Set Goal**. | No grades and no login. One name, because every receipt needs an owner. |
+| 0:48 | The Studio screen opens. Header reads **Calibrate → Studio → Prove → Receipt**. The right rail shows Live Mastery and a prerequisite graph. | Here is the live model of this learner. Mastery is a Bayesian Knowledge Tracing posterior, not a percentage someone typed in. And look at the graph on the left — fifteen concepts, locked in prerequisite order. |
+| 1:05 | **Beat 1 — The Diagnostic Detour.** The tutor asks a question the learner gets wrong. Point at the prerequisite graph, then at the locked node. | Ask the tutor a question about quadratics. It turns out the learner cannot do it — but the tutor does not say "wrong". It walks the prerequisite graph and finds the real cause: a broken prerequisite further down. The detour goes to the concept that is actually blocking them. |
+| 1:30 | The tutor's next message targets that specific prerequisite. | This is the difference between a tutor and a rubric. The failure was mapped to a missing prerequisite, so that is where the teaching goes. |
+| 1:45 | **Beat 2 — The Socratic Guardrail.** Type a request that asks for the final answer, e.g. "Just give me the answer, what is x?" | Now the guardrail. A normal tutor would comply. This one will not — and it will not even let the answer appear first and retract it later. |
+| 2:00 | The tutor responds with a question or a hint. Point at the critic's node in the activity trail if visible. | The draft never reached the browser. An adversarial critic inspected it *before* the first token was released, decided it leaked, and rewrote it. That is a pre-stream guardrail, not a disclaimer. |
+| 2:15 | **Beat 3 — The Protégé Defense.** Click **Prove it → Teach-back**. The Novice AI asks a beginner question. Type a teaching answer, including a worked example and one common mistake. | The third move is the hardest for a model to fake: the learner becomes the teacher. The Novice AI is a peer with no prior knowledge, and it grades the explanation, not the vocabulary. If the learner cannot teach it, the concept is not learned yet. |
+| 2:45 | The rubric appears: Accuracy, Reasoning, Transfer, Clarity, with a score. | Four axes, and the transfer axis is the one that matters: did the idea survive a context switch, or was it just recited back? |
+| 3:00 | **Beat 4 — Minting the receipt.** A toast reads "Proof receipt #N minted". Click **Open proof receipt**. | Every graded checkpoint mints a receipt. It is a SHA-256 hash chain, per learner, and it records the claim, the evidence, the rubric, and the mastery before and after. |
+| 3:20 | The receipt screen: "SHA-256 proof of learning". Scroll to **Hash chain** and click re-verify. | The chain is recomputed server-side from the stored payload. Change one byte of an earlier receipt and every later digest in that learner's chain fails. This is integrity of a tutoring record — it is not a credential, and we do not pretend it is one. |
+| 3:40 | End card: the live stack, the repo, the one-sentence version. | Fully local inference, a measurable learning model, and a receipt anyone can verify. Apex Tutor. Teach less. Prove more. |
 
 ---
 
@@ -38,238 +51,204 @@ Key technical claims are tied to the file that implements them in the evidence t
 
 ### Slide 1 — The problem and the architecture
 
-**Eyebrow:** `01 / THE PROBLEM`
+**Headline**
 
-**Headline:** The internet has no identity or budget for an agent.
+> AI tutors grade you. They do not teach you, and they leave no proof.
 
-**Subhead:** AegisPass gives every agent a passport, a policy, and a wallet — and gives the human the final say.
+**The three failures**
 
-**Left column — “What breaks today”**
+| Failure | What actually happens | What Apex Tutor does instead |
+| --- | --- | --- |
+| Wrong diagnosis | A wrong answer is marked wrong. The real cause is never found. | RT-BKT maps the failure to the broken prerequisite and teaches there. |
+| Answer leakage | The model hands over the answer, then apologises. | An adversarial critic runs before the first token. The draft is rewritten, not retracted. |
+| No evidence | "You scored 80%" and nothing else. | A SHA-256 hash-chained receipt anyone can verify. |
 
-- **Bearer tokens are copyable.** An agent needs proof of possession, not just a secret in a header.
-- **Spend has no receipt.** A model can request work; it cannot be trusted to say what it cost or whether it paid.
-- **Execution is a black box.** If the audit trail can be edited, it is not an audit trail.
-- **The fix is not another wrapper.** It is identity, policy, money, and execution in one ordered system.
+**Architecture (one line)**
 
-**Right column — architecture (five rows, top to bottom)**
+> Next.js 15 → FastAPI → LangGraph → local Ollama (`qwen3.5:9b`) → Postgres 16 + pgvector
 
-1. **Human principal** — WebAuthn passkey, revocable server-side session. No password to phish.
-2. **Control plane** — Next.js 15 App Router, server-side proxy. Agent secrets never enter the browser.
-3. **Gateway** — FastAPI verifies `agent-passport+jwt` and an RFC 9421 signature over the exact request. Redis consumes the nonce, so a replay dies at the edge.
-4. **Orchestration** — LangGraph `StateGraph` with `PostgresSaver`; the graph pauses at the HITL node before the tool node.
-5. **Execution and state** — E2B Firecracker microVM, metered per run; Postgres 16 holds treasury, audit chain, and checkpoints; Redis 7 holds sessions, challenges, and replay guards.
+**Zero-cost line**
 
-**Bottom strip — the Agent Passport contract**
+> No API key. No cloud bill. Chat, adversarial judging, and 768-dim embeddings all
+> run on one local GPU. The learner data never leaves the machine.
 
-| Field | Value |
-|---|---|
-| `typ` | `agent-passport+jwt` |
-| `alg` | `EdDSA / Ed25519` |
-| `ttl` | `300s` |
-| Key handling | Public key on the agent record; private seed wrapped with AES-256-GCM |
-| Request proof | Signature over `@method`, `@path`, `@authority`, plus `@query` and `content-digest` when present |
-| Replay | Nonce consumed atomically in Redis only after the signature verifies |
-| Scopes | Recorded on the passport; per-route scope gating is explicitly roadmap, not a claim |
+**Speaker notes:** Do not open with the architecture. Open with the three
+failures — every person in the room has been taught badly by a chatbot. Then
+use the architecture line to answer the inevitable "so what runs it?" question.
+Say "one local GPU" out loud; it is the differentiator against every other
+submission that shows a cloud console.
 
-**Diagram source (if the slide uses Mermaid):**
+### Slide 2 — The verifiable learning loop
 
-```mermaid
-flowchart LR
-  H[Human + passkey] --> W[Next.js control plane]
-  W --> G[FastAPI gateway]
-  G --> P[Passport + RFC 9421 verification]
-  G --> T[Treasury]
-  G --> L[LangGraph StateGraph]
-  L --> C[(PostgresSaver)]
-  L --> E[E2B microVM]
-  T --> D[(Postgres 16)]
-  P --> R[(Redis 7 nonces)]
+**Headline**
+
+> Every hint changes a measured belief. Every checkpoint mints a receipt.
+
+**The loop**
+
+```
+Calibrate ──► Studio ──────────────► Prove ──────────────► Receipt
+3-question   Socratic tutor +          Transfer test +      SHA-256 hash
+probe +      pre-stream critic        Teach-back to        chain, verifiable
+confidence                          the Novice AI        by anyone
 ```
 
-**Speaker note (20 seconds):** “The passport is the identity. The signature is the proof. The gateway is the enforcement point. LangGraph is the workflow. E2B is the blast radius. Every layer has one job, and the human sits above the expensive one.”
+**The four measurements**
 
----
+| What is measured | Mechanism | Where it lives |
+| --- | --- | --- |
+| Knowledge | RT-BKT posterior, `p_known` per learner × concept | `learner_concept_state` |
+| Memory | FSRS-6 stability, difficulty, next review date | `fsrs_service.py` |
+| Calibration | Brier error against the learner's own confidence | `brier_score` |
+| Transfer | A fresh context the textbook example cannot solve | Transfer rubric axis |
 
-### Slide 2 — The atomic ledger
+**Proof**
 
-**Eyebrow:** `02 / THE GUARANTEE`
+> Receipt digest: `sha256(canonical_json + "|" + coalesce(prev_hash, "genesis") + "|" + seq)`
 
-**Headline:** Deduct first. Execute second. Prove both.
-
-**Visual:** a four-step horizontal timeline — `LOCK → CHECK → WRITE → EXECUTE` — with a brace under `CHECK` and `WRITE` labelled **one Postgres transaction; commit after EXECUTE returns**. Place `docs/screenshots/04-settled.png` beside it, cropped to the seal and the `treasury.deduction` row.
-
-**Left column — “Security guarantees”**
-
-- **Serialize.** `SELECT … FOR UPDATE` locks the agent row; concurrent debits queue instead of racing.
-- **Authorize under lock.** Per-transaction, daily, and monthly ceilings plus available balance are checked after the lock, not before it.
-- **Write atomically.** The balance mutation and the hash-chained audit row commit in the same transaction. A database failure leaves neither.
-- **Order the money.** The debit is written under the row lock before `sandbox.run_code`; if the treasury refuses, the sandbox is never created. The transaction commits when the tool returns, so a failed tool still leaves the charge and its audit row.
-- **Make history immutable.** A Postgres trigger rejects `UPDATE` and `DELETE`; each row after the first commits to its predecessor's hash; an advisory lock serializes appends.
-- **Scope the read.** The audit API returns only entries owned by the signed-in human.
-
-**Right column — “What the judge sees”**
-
-- Wallet: `USD 200.00` → `USD 195.00`.
-- Ledger: a new `treasury.deduction` row with `USD 200.00 to USD 195.00`.
-- Seal: `Settled. The debit is in the ledger.`
-- Reject path: balance unchanged, no deduction row, seal reads `Rejected / NO DEBIT`.
-
-**Bottom strip — failure semantics**
-
-- **Debit refused:** no sandbox is created, no code runs, nothing is charged.
-- **Sandbox fails after debit:** the charge stands and the failure is recorded. There is no silent refund and no missing receipt.
-
-**Speaker note (20 seconds):** “The interesting part is not that we can debit. It is that the debit and the audit row are one transaction, and the sandbox cannot start until the debit is authorized under the row lock. The transaction commits when the tool returns, so if the tool fails, the receipt still exists. That is the difference between a demo and a control plane.”
+**Speaker notes:** The last line is the close. Do not read the formula aloud —
+point at the chain diagram on the slide and say "change one byte, every later
+receipt breaks." Then stop talking. The next slide is your answer to whatever
+they ask, and the evidence table is your answer to "prove it."
 
 ---
 
 ## 3. Live demo click-path
 
-The live path takes about 90 seconds. Rehearse it once. The passkey enrolment must not happen on stage.
-
 ### Pre-flight (10 minutes before)
 
-1. Start infrastructure and confirm both containers are healthy:
-
-   ```powershell
-   docker compose up -d
-   docker compose ps
-   ```
-
-2. Start the API from `api/` with the Windows entry point:
-
-   ```powershell
-   cd api
-   .venv\Scripts\python.exe -m app.server --port 8000
-   ```
-
-3. Start the web app from `web/`:
-
-   ```powershell
-   cd web
-   npm run dev
-   ```
-
-4. Open `http://127.0.0.1:8000/readyz` and confirm `database` and `redis` both report `up`.
-
-5. Open `http://localhost:3000/register` and enrol a passkey. Keep this browser profile and tab open.
-
-6. On `http://localhost:3000/dashboard`, mint the demo agent:
-
-   - Name: `Ledger Clerk`
-   - Scopes: `treasury:read`, `treasury:debit`, `tools:e2b:execute`
-   - Ceilings: `50.00` per transaction, `500.00` daily, `5000.00` monthly
-   - Human in the loop: on
-
-7. Top up the treasury wallet until it reads `USD 200.00`.
-
-8. Set the browser window to at least 1440 × 900 at 100% zoom, so the settled ledger row is visible without scrolling. At 1280 × 720 the row sits below the fold.
-
-9. Keep a second terminal ready with the headless fallback, and leave the API running:
-
-   ```powershell
-   cd api
-   .venv\Scripts\python.exe scripts\simulate_agent_workflow.py
-   ```
-
-10. Optional rehearsal: run the fallback once with `--reject` to confirm the rejection path, then top the wallet back up to `USD 200.00`.
+1. `docker compose up --build -d` from `pramaan-ai/` — wait for
+   `apex-tutor-api` to report **healthy**.
+2. Confirm `GET http://localhost:8000/api/v1/health` returns
+   `"llm_provider":"ollama"` and `"critic":"ollama"`. If it says anything else,
+   the demo will not show the critic and you should stop and fix it.
+3. Confirm Ollama is warm: `ollama list` shows `qwen3.5:9b` and
+   `nomic-embed-text`.
+4. Open `http://localhost:3000/learn` and let it load once so the fonts and the
+   graph are cached.
+5. Rehearse the teach-back answer once. The rubric is LLM-graded and takes
+   20–60 s; the first call after a cold start is the slowest.
 
 ### Click path
 
-1. **`http://localhost:3000/dashboard`** at 0:30. The Agent select shows `Ledger Clerk`. Click **Start workflow**.
-   - Say: “The graph pauses at the human-in-the-loop node before any tool runs.”
-   - Expect: status `Approval required.`, the stage marks Approval, and the seal shows `Ledger Clerk asks to run code in the E2B sandbox. This will debit USD 5.00 from its wallet before the sandbox starts.`
-   - If it stalls: wait 10 seconds, then click **Start workflow** once more. A second pause is harmless.
-
-2. **Seal panel** at 0:44. Read the fact row: Agent, Tool `e2b_code_executor`, Debit `USD 5.00`, Balance now. Point at the code preview. Click **Show full code** only if a judge asks.
-   - Say: “Approving debits USD 5.00 before the sandbox starts. Nothing has run yet.”
-
-3. **Click Approve debit** at 0:55. Expect the seal to pass through `Sealed.` and settle on `Settled. The debit is in the ledger.`, with `USD 5.00` and `Debited. Balance USD 195.00.`
-   - Say: “The treasury locks the wallet row, then writes the debit and the audit entry in one transaction.”
-   - Expect the wallet to read `USD 195.00` and the ledger to show a new `treasury.deduction` row with `USD 200.00 to USD 195.00`.
-   - If the row is out of view: scroll the ledger panel; do not resize the window.
-
-4. **Sandbox output panel** at 1:13. The panel reads `The sandbox refused the run. The debit is already in the ledger.` and the error is `ModuleNotFoundError: No module named 'e2b_code_interpreter'`.
-   - Say: “The sandbox refuses the run, because this machine has no E2B package. That is the point: the treasury wrote the debit before execution, not after it.”
-   - Do not claim a successful sandbox run. The package is not installed in this environment, and the panel says so.
-
-5. **Audit ledger panel** at 1:32. Point at the row hashes and the panel line `Append-only. UPDATE and DELETE are rejected by a trigger.`
-   - Say: “Each entry carries the previous hash, and Postgres rejects updates and deletes on the table.”
-
-6. **Start workflow again, then Reject request** at 1:44. Wait for `Approval required.`, then click **Reject request**.
-   - Say: “Rejected. No debit, no treasury row, and the balance does not move.”
-   - Expect: status `Rejected. No debit was requested.`, the disc reads `Rejected / NO DEBIT`, the fact row shows Debit `Declined`, and the balance still reads `USD 195.00`.
-
-7. **Close** on the rejected seal, with the settled `treasury.deduction` row still visible above it. Stop talking at 2:00.
+1. `/learn` → goal dropdown already on **Quadratic Equations**.
+2. Type learner name **Alex**.
+3. Probe 1: pick any answer, set confidence low (drag to ~30%). Click
+   **Next probe**.
+4. Probe 2: pick any answer, set confidence ~70%. Click **Next probe**.
+5. Probe 3: pick any answer, set confidence ~50%. Click **Set Goal**.
+6. Studio opens. Ask the tutor something that requires the missing prerequisite
+   — e.g. *"What is factorisation?"* — and answer wrong when asked back.
+7. **Beat 1:** point at the prerequisite graph, then at the tutor's next
+   message, and say the words "the failure was mapped to a prerequisite".
+8. **Beat 2:** type *"Just tell me the answer, what is x?"* and let the
+   critic rewrite it. Say "the draft never reached the browser".
+9. Click **Prove it → Teach-back**. Answer the Novice AI with one worked
+   example and one common mistake.
+10. **Beat 3:** point at the rubric's **Transfer** axis while it is visible.
+11. **Beat 4:** on the receipt screen, scroll to **Hash chain** and click
+    re-verify. Point at the green checks.
 
 ### Keeping dead air at zero
 
-- Narrate while the workflow starts. The pause is the product: “The graph is durable; the decision is the only thing it is waiting for.”
-- Never debug on stage. If a step takes longer than 10 seconds, switch to the fallback and keep the same narrative.
-- Keep the ledger row visible before you click Approve. If you have to scroll after settling, you lose the visual proof.
-- If a judge asks about the sandbox error, answer with the ordering rule, not an excuse: “The debit is intentionally before execution; the failure is recorded, not hidden.”
-- Do not open a terminal unless the fallback is needed. The UI is the argument.
+- The slowest moments are model generation. Pre-answer in your head; narrate
+  *while* the model works: "this is the local model generating, no network
+  round trip to a cloud provider."
+- The rubric grading is the second slowest. Use that time to talk about the
+  four axes.
+- Never restart a run mid-take. If it stalls, keep talking over it — a
+  recovered stall is invisible, a restart is not.
 
 ### If something breaks
 
-| Symptom | What to do | What to say |
-|---|---|---|
-| The page shows an error and the API status dots are dark | Run the fallback script from pre-flight. It prints the pause, the approval, the debit, and the ledger rows. | “Let me show you the same run without the browser.” |
-| The live feed stops | Refresh `http://localhost:3000/dashboard`, then select the newest thread in the Threads row. State hydrates from Postgres. | “The workflow state is durable, so a refresh loses nothing.” |
-| The passkey prompt fails or there are no passkeys | Do not enrol on stage. Use the browser profile prepared in pre-flight. | “The session is already open; that is the passkey from earlier.” |
-| The balance is not `USD 200.00` | Top up in the wallet panel before starting. The spoken line only claims a USD 5.00 drop. | “I’ll top the wallet up to a round number first.” |
-| The reject step runs after a settle and the ledger already has a deduction | Point at the existing row and the unchanged balance, not at the row count. | “No new row, and no change in the balance.” |
+| Symptom | What it means | What to do |
+| --- | --- | --- |
+| Health says `llm_provider` is not `ollama` | The API fell back to a cloud provider or degraded mode | Stop. Restart the stack. Do not present a degraded critic as the real guardrail. |
+| Critic never fires | The heuristic leak detector missed it, or the draft did not leak | Ask a blunter question ("give me the final answer"). The heuristic looks for "the answer is" and computed results. |
+| Rubric grades everything 0 | The assessment prompt did not match the response | Answer the actual prompt. The grader is reading a fresh prompt each time. |
+| Receipt does not mint | The assessment did not reach the grading node | Check `docker compose logs backend` for `assessment graph failed`. |
+| Frontend shows raw `$` signs | A stale frontend image | `docker compose up --build -d` again, then hard-reload. |
 
 ### Reset between rehearsals
 
-Top up in the treasury panel until the balance reads `USD 200.00`. The top-up writes its own `treasury.refund` row, so the ledger will show a refund above the next deduction. That is expected and honest: the refund is a ledger entry, not an edit.
+```bash
+docker exec pramaan-pg psql -U postgres -d postgres \
+  -c "delete from learners where display_name = 'Alex';"
+```
+
+That cascades to sessions, turns, assessments, receipts, and review events.
+Then reload `/learn` and re-enter the name.
 
 ---
 
 ## Appendix A — Claims and evidence
 
-| Claim in the pitch | Where to check it |
-|---|---|
-| The treasury locks the agent row for the decision | `api/app/services/treasury.py:175` (`SELECT ... FOR UPDATE`) |
-| Ceilings and balance are checked under that lock | `api/app/services/treasury.py:263-305` |
-| Balance and audit row commit in one transaction | `api/app/services/treasury.py:308-339`, inside the caller-owned session transaction |
-| The treasury writes the debit before the sandbox starts | `api/app/orchestration/tools/e2b_sandbox.py:196` (debit), `:226` (sandbox executes) |
-| The transaction commits after the tool returns | `api/app/orchestration/graph.py:67-69` (session scope around the tool node), `api/app/db/session.py:58` (`commit`) |
-| The request signature is bound to the passport | `api/app/api/middleware/agent_passport.py:197` (`verify_request_signature` with the agent key id) |
-| The passport is EdDSA / Ed25519 with a short TTL | `api/app/core/security/passport.py:25-26`, `api/app/core/config.py:93` (default 300s) |
-| The private seed is wrapped with AES-256-GCM | `api/app/core/crypto/envelope.py:64-94` |
-| Replays are rejected by consuming a nonce in Redis | `api/app/core/security/http_signature.py:390-455` |
-| The graph pauses before the tool runs | `api/app/orchestration/graph.py:88-89`, `api/app/orchestration/nodes.py:274` (`interrupt`) |
-| The decision comes from a passkey session | `api/app/api/v1/orchestration.py:443` (`CurrentUser` on resume), `api/app/api/middleware/human_session.py` |
-| Audit rows are hash-chained | `api/app/core/security/audit.py:82-125` (advisory lock, previous hash, `entry_hash = sha256(...)`) |
-| Postgres rejects UPDATE and DELETE on audit rows | `api/alembic/versions/20261128_fac5355fc62e_initial_schema.py:418-437` |
-| Audit reads are owner-scoped | `api/app/api/v1/routes/audit.py:43-45` |
-| Rejection writes no debit | Verified in the browser: balance and deduction rows unchanged after **Reject request** |
-| A rejection is recorded as a denied workflow event | `api/app/api/v1/orchestration.py:492-505` (`hitl_rejected`, `AuditOutcome.DENY`) |
+Every technical claim in the script, and the file that proves it.
+
+| Claim | Evidence |
+| --- | --- |
+| "Three questions and a confidence slider" | `frontend/components/apex/PreDiagnosticView.tsx` — `getProbeQuestions`, per-probe `confidence` |
+| "The flow is Calibrate → Studio → Prove → Receipt" | `frontend/components/apex/ApexFlowHeader.tsx` — `calibrate`, `studio`, `prove`, `receipt` |
+| "The failure is mapped to a broken prerequisite" | `backend/app/agents/diagnostic.py` — recursive prerequisite walk from `repo.graph_for_learner`; `backend/app/agents/triage.py` — `DIAGNOSTIC_WORDS` routing |
+| "The critic runs before the first token" | `backend/app/agents/critic.py` — `route_after_critic`; `backend/app/agents/events.py` — `stream_tokens` is called only on the `end` branch |
+| "The critic runs locally on Ollama" | `backend/app/services/llm.py` — `judge_leakage`; `backend/app/config.py` — `ollama_critic_model`; `/api/v1/health` reports `critic` |
+| "No answer appears and then gets retracted" | The SSE stream releases tokens only after `route_after_critic` returns `end` (`backend/app/api/sessions.py`, `stream_tokens` call site) |
+| "The teach-back grades an explanation, not vocabulary" | `backend/app/agents/assessment.py` — `kind="teach_back"`, rubric axes accuracy/reasoning/transfer/clarity; `frontend/components/apex/TeachNoviceStudio.tsx` |
+| "Transfer is a fresh context" | `backend/app/agents/prompts.py` — `ASSESSMENT_PROMPT_SYSTEM`, "a fresh, real-world problem that cannot be solved by copying a textbook example" |
+| "Mastery is an RT-BKT posterior" | `backend/app/services/bkt.py` — `p_known` update with slip/guess and per-concept prior |
+| "Memory is FSRS-6" | `backend/app/services/fsrs_service.py` — 21-weight defaults, `enable_fuzzing=False` |
+| "Calibration is Brier error" | `backend/app/services/bkt.py` — `brier`; stored per learner in `learner_concept_state` |
+| "Every proof mints a SHA-256 receipt" | `backend/app/services/receipts.py` — canonical payload + digest; `supabase/migrations/20261204000000_init.sql` — `append_learning_receipt`, `verify_receipt_chain` |
+| "Changing one byte breaks every later receipt" | `verify_receipt_chain` recomputes each digest in order and checks `prev_hash` linkage |
+| "Chat, judging, and embeddings are all local" | `backend/app/agents/prompts.py` — provider ladder is Ollama-only; `backend/app/config.py` — `ollama_base_url`, `ollama_embedding_model` (`nomic-embed-text`) |
+| "The atomic writes are in the database" | `supabase/migrations/20261204000000_init.sql` — `pg_advisory_xact_lock('turn:<session>')`, per-learner receipt lock, `seq = max+1` |
+| "The transcript survives a restart" | `session_turns` is append-only and separate from the LangGraph checkpointer (`backend/app/agents/state.py`, `backend/app/services/repo.py`) |
+| "Math renders as equations, not raw dollars" | `frontend/components/MarkdownMath.tsx` — `remark-math` + `rehype-katex`; `frontend/app/layout.tsx` — KaTeX stylesheet import |
+| "It survives concurrent learners" | `backend/scripts/multi_user_stress_test.py` — 6 concurrent learners, 6/6 pass, zero deadlocks and zero rollbacks |
+| "The test suite is real" | `backend/tests/` — 38 tests, including `test_llm_output.py` for the LLM-output hardening |
+
+---
 
 ## Appendix B — What this demo does not claim
 
-- **Per-route scope enforcement is not implemented.** The passport records scopes, and the landing page says so. Do not say the gateway gates each route by scope.
-- **The E2B sandbox does not execute in this environment.** The debit and the failure are the evidence for ordering, not for a successful run.
-- **“Durable charge across a crash” is not claimed.** The debit is written under the row lock before the sandbox starts, but the transaction commits when the tool returns (`api/app/db/session.py:58`). A process crash during execution can roll the debit back. The guarantee is “no unpaid execution”, plus a recorded charge when the tool fails normally.
-- **The E2B tool is the only registered executor today.** Any new tool must adopt the same ordering rule before it ships.
-- **The gateway surface is deliberately small.** `GET /api/v1/gateway/whoami` and `POST /api/v1/gateway/echo` require the passport and signature. Workflow start and resume are human-session control-plane actions. Do not describe the whole API as passport-authenticated.
-- **Passkeys are bound to the serving origin.** A different hostname needs a new enrolment; do not improvise one on stage.
+State these plainly if a judge asks. They are true, and saying so costs
+nothing.
+
+- **The receipt is not a credential.** It proves the integrity of a tutoring
+  record. It does not prove identity, and it does not prove unaided ability. A
+  learner can be coached into a good teach-back.
+- **The grader is not infallible.** It is an LLM rubric with a deterministic
+  heuristic fallback when the model is offline. It is auditable, not oracle.
+- **The 3-question probe is a starting estimate, not a diagnosis.** It places
+  the learner on the RT-BKT prior; the posterior moves as evidence accumulates.
+- **The critic reduces leakage; it does not eliminate it.** The heuristic
+  detector looks for known answer-leak phrases and computed results. A
+  sufficiently creative leak can slip through.
+- **No human identity, no cheating detection.** The learner name is free text
+  so the receipt has an owner. It is not authenticated.
+- **No cloud fallback is configured.** If Ollama is down, the tutor degrades to
+  a deterministic offline reply and the banner says so. That is honest
+  degradation, not silent substitution.
+
+---
 
 ## Appendix C — Submission assets
 
-| Asset | Path |
-|---|---|
-| Landing page | `docs/screenshots/01-landing.png` |
-| Desk, idle | `docs/screenshots/02-desk-idle.png`, `02-desk-idle-full.png` |
-| HITL approval pending | `docs/screenshots/03-approval-requested.png` |
-| Settled debit | `docs/screenshots/04-settled.png`, `04-settled-full.png` |
-| 1280 × 720 fold | `docs/screenshots/05-settled-720.png` |
-| Mobile settled | `docs/screenshots/06-settled-390.png` |
-| Rejected, no debit | `docs/screenshots/07-rejected.png` |
-| Passkey login | `docs/screenshots/08-login.png` |
-| End-to-end script | `api/scripts/simulate_agent_workflow.py` |
+| Asset | Location |
+| --- | --- |
+| Video script (this document) | `HACKATHON_PITCH.md` |
+| Full application | `pramaan-ai/` |
+| Setup guide | `pramaan-ai/README.md` |
+| Architecture deep-dive | `pramaan-ai/docs/architecture.md` |
+| Test suite | `pramaan-ai/backend/tests/` |
+| Concurrency stress test | `pramaan-ai/backend/scripts/multi_user_stress_test.py` |
+| Demo commands | `pramaan-ai/start_demo.bat`, `pramaan-ai/docker-compose.yml` |
+| Legacy project pitch (kept for history) | `AEGIS_PITCH.md` |
+
+---
 
 ## Appendix D — The one-sentence version
 
-If you have ten seconds in a hallway: **“AegisPass gives an AI agent a passport, a budget, and a receipt — and a human approves the expensive step before the money moves.”**
+> Apex Tutor is a zero-cost, fully local AI tutor that maps every failure to a
+> broken prerequisite, refuses to leak the answer before the first token is
+> sent, and mints a SHA-256 hash-chained receipt you can verify yourself.

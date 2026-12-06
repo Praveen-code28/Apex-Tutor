@@ -1,4 +1,51 @@
-# AegisPass
+# Apex Tutor — The Verifiable AI Tutor
+
+**Teach less. Prove more.**
+
+Apex Tutor is a stateful, English-only NCERT tutor that keeps a live model of
+what a learner actually knows. Every hint, diagnostic, and teach-back updates
+RT-BKT mastery and FSRS-6 memory, and each graded checkpoint mints a
+tamper-evident SHA-256 receipt that anyone can verify.
+
+The whole loop runs on local hardware. No API keys, no cloud bill, no learner
+data leaving the machine.
+
+## Stack
+
+| Layer | Tech | Responsibility |
+| --- | --- | --- |
+| Web | **Next.js 15** (App Router), React 19, Tailwind 4, React Flow, KaTeX | Studio, SSE chat, prerequisite graph, mastery panel, receipt viewer |
+| Agent | **LangGraph** | Deterministic intent routing, pre-stream adversarial critic, teach-back loop |
+| Inference | **Ollama** (`qwen3.5:9b`, `nomic-embed-text`) | Chat, leakage judging, and 768-dim embeddings — fully local |
+| Data | **Supabase** (Postgres 16 + pgvector) | Curriculum, BKT/FSRS state, turns, SHA-256 receipt chain |
+| Voice | Sarvam STT/TTS (optional) | `en-US` speech in and out |
+
+## What makes it verifiable
+
+- **Pre-stream guardrail** — the adversarial critic runs *before* any token reaches
+  the browser. A leaked answer is rewritten, not retracted after the fact.
+- **Measured learning** — an RT-BKT posterior and FSRS-6 scheduling, not a
+  correct/incorrect badge.
+- **Proof-of-learning receipts** — every graded checkpoint appends a SHA-256
+  hash-chained record, and the verify endpoint recomputes the entire chain.
+- **Zero-cost, zero-cloud** — chat, judging, and embeddings all run on one local GPU.
+
+## Where things live
+
+| Path | What it is |
+| --- | --- |
+| [`pramaan-ai/`](./pramaan-ai/) | The Apex Tutor application (backend, frontend, migrations, tests) |
+| [`pramaan-ai/docs/architecture.md`](./pramaan-ai/docs/architecture.md) | Why it is a graph, not a chain; the state model; the atomic writers |
+| [`pramaan-ai/backend/tests/`](./pramaan-ai/backend/tests/) | 38 white-box tests, including LLM-output hardening regressions |
+| [`pramaan-ai/backend/scripts/multi_user_stress_test.py`](./pramaan-ai/backend/scripts/multi_user_stress_test.py) | Concurrent black-box stress test against the live stack |
+
+👉 **[Click here for the full Apex Tutor documentation and setup guide](./pramaan-ai/README.md)**
+
+---
+
+## Legacy Project: AegisPass
+
+### AegisPass
 
 **Money and identity for autonomous agents.**
 
@@ -18,7 +65,7 @@ Aegis_pass/
 
 ---
 
-## Contents
+#### Contents
 
 - [What it does](#what-it-does)
 - [Architecture](#architecture)
@@ -36,7 +83,7 @@ Aegis_pass/
 
 ---
 
-## What it does
+#### What it does
 
 | Capability | How it works |
 |---|---|
@@ -52,7 +99,7 @@ Aegis_pass/
 
 ---
 
-## Architecture
+#### Architecture
 
 ```
                        ┌──────────────────────────────┐
@@ -97,7 +144,7 @@ Next.js route handler that forwards the session cookie, the `Origin` header
 (for CSRF) and the trace headers. The cookie therefore never leaves the web
 origin, and the FastAPI port can stay bound to loopback.
 
-### Request path for a tool call
+##### Request path for a tool call
 
 1. The owner starts a workflow → `POST /api/v1/workflows/start`.
 2. The graph runs the agent node, which emits a tool call.
@@ -112,9 +159,9 @@ origin, and the FastAPI port can stay bound to loopback.
 
 ---
 
-## The identity flow (ed25519)
+#### The identity flow (ed25519)
 
-### 1. Minting
+##### 1. Minting
 
 `POST /api/v1/agents` generates an ed25519 keypair on the server.
 
@@ -133,7 +180,7 @@ seed (32 random bytes)
 * The nonce is 12 bytes and is never reused for the same key.
 * `GET /api/v1/agents` never returns the ciphertext or the nonce.
 
-### 2. Issuing a passport
+##### 2. Issuing a passport
 
 `POST /api/v1/agents/{id}/passport` unwraps the seed (KEK → plaintext seed →
 Ed25519 key), signs an `agent-passport+jwt` and re-wraps nothing: the plaintext
@@ -148,7 +195,7 @@ seed lives in memory only for the duration of the call.
 | `spend_limits` | The per-transaction, daily and monthly ceilings in minor units. |
 | `exp` | 300 seconds. |
 
-### 3. Signing a request
+##### 3. Signing a request
 
 The gateway (`app/core/security/http_signature.py`) verifies an RFC 9421
 signature:
@@ -165,7 +212,7 @@ tool.
 
 ---
 
-## The atomic ledger
+#### The atomic ledger
 
 The treasury lives in `app/services/treasury.py` and the schema lives in the
 `agents` and `audit_logs` tables. The guarantee is simple:
@@ -173,7 +220,7 @@ The treasury lives in `app/services/treasury.py` and the schema lives in the
 > **The balance moves and the ledger row is written in the same transaction, or
 > neither happens.**
 
-### `authorize_and_deduct`
+##### `authorize_and_deduct`
 
 ```python
 async with session.begin():
@@ -195,7 +242,7 @@ async with session.begin():
 * `audit_logs` carries a `balance_before_minor` / `balance_after_minor` pair so
   the balance can be recomputed from the ledger alone.
 
-### The hash chain
+##### The hash chain
 
 Every row stores `prev_hash` (the previous row's `entry_hash`) and its own
 `entry_hash`, a SHA-256 over the canonical payload plus `prev_hash`. The
@@ -205,7 +252,7 @@ a row is through the service that made the decision.
 
 ---
 
-## Human-in-the-loop
+#### Human-in-the-loop
 
 When an agent is created with `requires_hitl=true`, the graph refuses to run
 the tool until a human answers. The mechanism is a LangGraph `interrupt()`:
@@ -223,7 +270,7 @@ agent_node ──► hitl_node ──► (interrupt) ──► await Command(res
 * Rejecting the approval is a first-class answer, not an error: the agent is
   told it was refused and the wallet is never charged.
 
-### Sandbox execution
+##### Sandbox execution
 
 The E2B tool binds the session and the **paying agent** in a `ContextVar`
 before the sandbox is created. The model cannot redirect a debit: the tool's
@@ -239,9 +286,9 @@ not refund it. A debit that cannot commit charges nothing.
 
 ---
 
-## Quickstart
+#### Quickstart
 
-### Prerequisites
+##### Prerequisites
 
 | Tool | Version |
 |---|---|
@@ -250,7 +297,7 @@ not refund it. A debit that cannot commit charges nothing.
 | Docker | any recent version |
 | `uv` | recommended, but `pip` works too |
 
-### 1. Infrastructure
+##### 1. Infrastructure
 
 ```bash
 docker compose up -d
@@ -260,7 +307,7 @@ docker compose ps
 This starts **PostgreSQL 16** on `127.0.0.1:5433` and **Redis 7** on
 `127.0.0.1:6379`. Both bind to loopback only.
 
-### 2. API
+##### 2. API
 
 ```bash
 cd api
@@ -296,7 +343,7 @@ curl http://127.0.0.1:8000/readyz
 # {"status":"ok","environment":"local","database":"up","redis":"up",...}
 ```
 
-### 3. Web
+##### 3. Web
 
 ```bash
 cd web
@@ -314,7 +361,7 @@ Open <http://localhost:3000>, register a passkey and land on the dashboard.
 | PostgreSQL | `127.0.0.1:5433` (`aegis` / `aegis_local_dev`) |
 | Redis | `127.0.0.1:6379` |
 
-### 4. (Optional) Enable the real sandbox
+##### 4. (Optional) Enable the real sandbox
 
 The E2B sandbox needs an API key. Without it the workflow still runs and the
 treasury still debits — the tool reports that it could not authenticate and the
@@ -327,7 +374,7 @@ set E2B_API_KEY=e2b_...             # Windows PowerShell
 
 ---
 
-## Running the end-to-end demo
+#### Running the end-to-end demo
 
 `api/scripts/simulate_agent_workflow.py` walks the whole happy path without a
 browser:
@@ -389,7 +436,7 @@ intended outcome of that run.
 
 ---
 
-## Tests and quality gates
+#### Tests and quality gates
 
 ```bash
 cd api
@@ -427,12 +474,12 @@ uses database 15 and is flushed around each test.
 
 ---
 
-## API surface
+#### API surface
 
 All routes are under `/api/v1` and require an owner session cookie unless
 noted. Unsafe methods additionally require a trusted `Origin` header.
 
-### Identity
+##### Identity
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -443,7 +490,7 @@ noted. Unsafe methods additionally require a trusted `Origin` header.
 | `POST` | `/auth/logout` | Revoke the session |
 | `GET` | `/auth/me` | Current owner and passkey count |
 
-### Agents and wallets
+##### Agents and wallets
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -456,7 +503,7 @@ noted. Unsafe methods additionally require a trusted `Origin` header.
 | `GET` | `/agents/{id}/wallet` | Read the treasury wallet |
 | `POST` | `/agents/{id}/wallet/credit` | Top up the wallet |
 
-### Orchestration
+##### Orchestration
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -476,7 +523,7 @@ The SSE contract is:
 | `done` | `{"status": ..., "paused": bool}` — the terminal marker. |
 | `error` | `{"error": "..."}` — the stream could not be produced. |
 
-### Gateway, audit and probes
+##### Gateway, audit and probes
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -489,7 +536,7 @@ The SSE contract is:
 
 ---
 
-## Data model
+#### Data model
 
 | Table | Purpose |
 |---|---|
@@ -509,7 +556,7 @@ somebody else's thread id exists.
 
 ---
 
-## Configuration
+#### Configuration
 
 All settings live in `api/.env` and are prefixed with `AEGIS_`.
 
@@ -530,7 +577,7 @@ wrap key raises immediately.
 
 ---
 
-## Design rules
+#### Design rules
 
 These hold everywhere in the codebase and are enforced by the test suite:
 
@@ -553,12 +600,11 @@ These hold everywhere in the codebase and are enforced by the test suite:
 
 ---
 
-## Phases
+#### Phases
 
 - [x] Phase 1 — Scaffolding, Postgres/Redis, core models
 - [x] Phase 2 — Agent Passport (WebAuthn + ed25519 + RFC 9421 middleware)
 - [x] Phase 3 — LangGraph orchestration & Postgres checkpoints
 - [x] Phase 4 — E2B sandboxed tools & atomic treasury ledger
 - [x] Phase 5 — System integration, observability dashboard & end-to-end demo
-#   A e g i s _ p a s s  
- 
+### Aegis_pass
