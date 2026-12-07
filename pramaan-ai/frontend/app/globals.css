@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #070a12;
-  --color-ink-2: #0a0f1b;
-  --color-panel: #0e1524;
-  --color-panel-2: #131d30;
-  --color-line: #223049;
-  --color-line-soft: #1a2438;
-  --color-parchment: #f1ebdd;
-  --color-muted: #93a1ba;
-  --color-saffron: #f2a33c;
-  --color-saffron-deep: #c97d1c;
-  --color-teal: #4fd1b8;
-  --color-azure: #6aa8ff;
-  --color-rose: #ef7f93;
+  --color-ink: #fafaf9;
+  --color-ink-2: #f5f5f4;
+  --color-panel: #ffffff;
+  --color-panel-2: #f5f5f4;
+  --color-line: #e7e5e4;
+  --color-line-soft: #e7e5e4;
+  --color-parchment: #1c1917;
+  --color-muted: #57534e;
+  --color-saffron: #c2410c;
+  --color-saffron-deep: #9a3412;
+  --color-teal: #0f766e;
+  --color-azure: #0f766e;
+  --color-rose: #ba1a1a;
 
   --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
@@ -26,7 +26,7 @@
   }
 
   html {
-    color-scheme: dark;
+    color-scheme: light;
     scroll-behavior: smooth;
   }
 
@@ -36,14 +36,13 @@
     color: var(--color-parchment);
     font-family: var(--font-sans);
     background-image:
-      radial-gradient(900px 520px at 12% -10%, rgba(242, 163, 60, 0.14), transparent 65%),
-      radial-gradient(800px 500px at 88% 0%, rgba(79, 209, 184, 0.1), transparent 60%),
-      radial-gradient(1200px 800px at 50% 120%, rgba(106, 168, 255, 0.08), transparent 60%);
+      radial-gradient(900px 520px at 12% -10%, rgba(194, 65, 12, 0.07), transparent 65%),
+      radial-gradient(800px 500px at 88% 0%, rgba(15, 118, 110, 0.07), transparent 60%);
     background-attachment: fixed;
   }
 
   ::selection {
-    background: rgba(242, 163, 60, 0.32);
+    background: rgba(194, 65, 12, 0.18);
     color: var(--color-parchment);
   }
 
@@ -55,13 +54,13 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: #26354f;
+    background: #d6d3d1;
     border-radius: 999px;
     border: 3px solid transparent;
     background-clip: content-box;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #354a6e;
+    background: #a8a29e;
     background-clip: content-box;
     border: 3px solid transparent;
   }
@@ -74,20 +73,14 @@
 
 @layer components {
   .surface {
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 32%),
-      color-mix(in srgb, var(--color-panel) 92%, transparent);
+    background: var(--color-panel);
     border: 1px solid var(--color-line-soft);
     border-radius: 1.15rem;
-    box-shadow:
-      0 1px 0 rgba(255, 255, 255, 0.04) inset,
-      0 24px 60px -40px rgba(0, 0, 0, 0.9);
+    box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05);
   }
 
   .surface-raised {
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 45%),
-      var(--color-panel-2);
+    background: var(--color-panel-2);
     border: 1px solid var(--color-line);
     border-radius: 1.15rem;
   }
@@ -123,8 +116,8 @@
 
   .card-grid {
     background-image:
-      linear-gradient(rgba(34, 48, 73, 0.35) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(34, 48, 73, 0.35) 1px, transparent 1px);
+      linear-gradient(rgba(231, 229, 228, 0.9) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(231, 229, 228, 0.9) 1px, transparent 1px);
     background-size: 28px 28px;
     mask-image: radial-gradient(ellipse at center, black 30%, transparent 78%);
   }
@@ -155,21 +148,21 @@
     cursor: not-allowed;
   }
   .btn-primary {
-    background: linear-gradient(180deg, #f7b455, var(--color-saffron));
-    color: #1a1003;
-    box-shadow: 0 10px 30px -14px rgba(242, 163, 60, 0.8);
+    background: var(--color-saffron);
+    color: #ffffff;
+    box-shadow: 0 10px 24px -14px rgba(194, 65, 12, 0.55);
   }
   .btn-primary:hover:not(:disabled) {
-    background: linear-gradient(180deg, #ffc470, #f5aa48);
+    background: var(--color-saffron-deep);
   }
   .btn-ghost {
-    background: rgba(255, 255, 255, 0.02);
+    background: transparent;
     border-color: var(--color-line);
     color: var(--color-parchment);
   }
   .btn-ghost:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: #33476a;
+    background: rgba(28, 25, 23, 0.05);
+    border-color: #d6d3d1;
   }
   .btn-quiet {
     background: transparent;
@@ -178,12 +171,12 @@
   }
   .btn-quiet:hover:not(:disabled) {
     color: var(--color-parchment);
-    background: rgba(255, 255, 255, 0.04);
+    background: rgba(28, 25, 23, 0.05);
   }
 
   .field {
     width: 100%;
-    background: #0b1220;
+    background: #ffffff;
     border: 1px solid var(--color-line);
     border-radius: 0.75rem;
     padding: 0.7rem 0.85rem;
@@ -192,12 +185,12 @@
     transition: border-color 150ms ease, box-shadow 150ms ease;
   }
   .field::placeholder {
-    color: #65738c;
+    color: #a8a29e;
   }
   .field:focus {
     outline: none;
-    border-color: rgba(242, 163, 60, 0.65);
-    box-shadow: 0 0 0 3px rgba(242, 163, 60, 0.14);
+    border-color: rgba(194, 65, 12, 0.55);
+    box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.12);
   }
 
   .pill {
@@ -220,7 +213,7 @@
     line-height: 1.72;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    color: #e5dfd2;
+    color: #1c1917;
   }
 
   .chat-scroll {
@@ -247,9 +240,9 @@
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: #fff7e6;
-    border: 3px solid #1a1003;
-    box-shadow: 0 0 0 4px rgba(242, 163, 60, 0.28), 0 4px 14px rgba(0, 0, 0, 0.4);
+    background: #ffffff;
+    border: 3px solid #e7e5e4;
+    box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.28), 0 4px 14px rgba(28, 25, 23, 0.15);
     cursor: grab;
     transition: transform 120ms ease;
   }
@@ -261,16 +254,16 @@
     width: 20px;
     height: 20px;
     border-radius: 50%;
-    background: #fff7e6;
-    border: 3px solid #1a1003;
-    box-shadow: 0 0 0 4px rgba(242, 163, 60, 0.28);
+    background: #ffffff;
+    border: 3px solid #e7e5e4;
+    box-shadow: 0 0 0 4px rgba(194, 65, 12, 0.28);
     cursor: grab;
   }
 
   .meter {
     height: 0.45rem;
     border-radius: 999px;
-    background: #1a2438;
+    background: #e7e5e4;
     overflow: hidden;
   }
   .meter > span {
@@ -284,7 +277,7 @@
     display: none;
   }
   .graph-shell .react-flow__edge-path {
-    stroke: #2c3d5c;
+    stroke: #d6d3d1;
     stroke-width: 1.4;
   }
   .graph-shell .react-flow__edge.animated path {
@@ -294,20 +287,20 @@
     border: 1px solid var(--color-line);
     border-radius: 10px;
     overflow: hidden;
-    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 10px 24px -12px rgba(28, 25, 23, 0.18);
   }
   .graph-shell .react-flow__controls-button {
-    background: #0e1524;
+    background: #ffffff;
     border-bottom: 1px solid var(--color-line-soft);
-    fill: #cbd5e8;
+    fill: #57534e;
     width: 26px;
     height: 26px;
   }
   .graph-shell .react-flow__controls-button:hover {
-    background: #162136;
+    background: #f5f5f4;
   }
   .graph-shell .react-flow__minimap {
-    background: #0a0f1b;
+    background: #ffffff;
     border: 1px solid var(--color-line);
     border-radius: 10px;
   }
@@ -400,38 +393,39 @@
    so the original dark studio keeps its own palette untouched.
    ───────────────────────────────────────────────────────────── */
 @theme {
-  --color-apex-primary: #005d42;
+  /* High-Contrast Brick / Teal / Alabaster (Apex Tutor Offline Academic) */
+  --color-apex-primary: #c2410c;            /* brick-700 */
   --color-apex-on-primary: #ffffff;
-  --color-apex-primary-container: #e8f5ee;
-  --color-apex-on-primary-container: #003827;
-  --color-apex-primary-soft: #10b981;
-  --color-apex-secondary: #6d28d9;
+  --color-apex-primary-container: #fff7ed;  /* brick-soft */
+  --color-apex-on-primary-container: #9a3412; /* brick-800 */
+  --color-apex-primary-soft: #ea580c;       /* orange-600 accent */
+  --color-apex-secondary: #0f766e;          /* teal-700 */
   --color-apex-on-secondary: #ffffff;
-  --color-apex-secondary-container: #f5f3ff;
-  --color-apex-on-secondary-container: #3f008d;
-  --color-apex-tertiary: #9b4500;
+  --color-apex-secondary-container: #f0fdfa; /* teal-soft */
+  --color-apex-on-secondary-container: #115e59; /* teal-800 */
+  --color-apex-tertiary: #9a3412;           /* brick-800 */
   --color-apex-on-tertiary: #ffffff;
-  --color-apex-tertiary-container: #fef3c7;
-  --color-apex-on-tertiary-container: #532200;
+  --color-apex-tertiary-container: #fff7ed;
+  --color-apex-on-tertiary-container: #9a3412;
   --color-apex-error: #ba1a1a;
   --color-apex-on-error: #ffffff;
   --color-apex-error-container: #ffdad6;
   --color-apex-on-error-container: #93000a;
-  --color-apex-surface: #fafaf9;
-  --color-apex-surface-lowest: #ffffff;
-  --color-apex-surface-low: #f5f5f4;
-  --color-apex-surface-container: #efece9;
-  --color-apex-surface-high: #e7e5e4;
-  --color-apex-on-surface: #292524;
-  --color-apex-on-surface-variant: #57534e;
-  --color-apex-outline: #78716c;
+  --color-apex-surface: #fafaf9;            /* off-white / stone-50 */
+  --color-apex-surface-lowest: #ffffff;     /* pure white cards */
+  --color-apex-surface-low: #f5f5f4;        /* stone-100 */
+  --color-apex-surface-container: #f5f5f4;
+  --color-apex-surface-high: #e7e5e4;       /* stone-200 */
+  --color-apex-on-surface: #1c1917;         /* deepest warm gray */
+  --color-apex-on-surface-variant: #57534e; /* stone-600 */
+  --color-apex-outline: #a8a29e;            /* outline-strong */
   --color-apex-outline-variant: #e7e5e4;
 
-  --font-apex-display: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-apex-headline: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-apex-display: "Alata", ui-sans-serif, system-ui, sans-serif;
+  --font-apex-headline: "Alata", ui-sans-serif, system-ui, sans-serif;
   --font-apex-title: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-apex-label: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-apex-body: "Alata", ui-sans-serif, system-ui, sans-serif;
+  --font-apex-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --font-apex-mono: "Source Code Pro", ui-monospace, "SFMono-Regular", Consolas, monospace;
 
   --text-apex-display-md: 36px;
@@ -502,12 +496,12 @@
   }
 
   .apex-root ::selection {
-    background: rgba(0, 93, 66, 0.16);
+    background: rgba(194, 65, 12, 0.16);
     color: #292524;
   }
 
   .apex-root :focus-visible {
-    outline: 2px solid #005d42;
+    outline: 2px solid #c2410c;
     outline-offset: 2px;
   }
 
@@ -544,7 +538,7 @@
     width: 100%;
     height: 8px;
     border-radius: 9999px;
-    background: linear-gradient(90deg, #fef3c7 0%, #f5f3ff 50%, #e8f5ee 100%);
+    background: linear-gradient(90deg, #f0fdfa 0%, #fff7ed 100%);
     border: 1px solid #e7e5e4;
     outline: none;
   }
@@ -555,7 +549,7 @@
     width: 20px;
     height: 20px;
     border-radius: 9999px;
-    background: #005d42;
+    background: #c2410c;
     border: 3px solid #ffffff;
     box-shadow: 0 2px 6px rgba(41, 37, 36, 0.22);
     cursor: pointer;
@@ -565,7 +559,7 @@
     width: 20px;
     height: 20px;
     border-radius: 9999px;
-    background: #005d42;
+    background: #c2410c;
     border: 3px solid #ffffff;
     box-shadow: 0 2px 6px rgba(41, 37, 36, 0.22);
     cursor: pointer;
@@ -764,7 +758,7 @@
 }
 
 .md-light a {
-  color: #005d42;
+  color: #c2410c;
 }
 
 .md-light blockquote {
@@ -774,7 +768,7 @@
 
 .md-light code {
   background: #f5f5f4;
-  color: #005d42;
+  color: #c2410c;
 }
 
 .md-light pre {
@@ -796,37 +790,37 @@
 }
 
 .md-dark {
-  color: #e5dfd2;
+  color: #1c1917;
 }
 
 .md-dark a {
-  color: #f2a33c;
+  color: #c2410c;
 }
 
 .md-dark blockquote {
-  border-color: #223049;
-  color: #93a1ba;
+  border-color: #d6d3d1;
+  color: #57534e;
 }
 
 .md-dark code {
-  background: rgba(255, 255, 255, 0.07);
-  color: #4fd1b8;
+  background: #f5f5f4;
+  color: #0f766e;
 }
 
 .md-dark pre {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid #1a2438;
+  background: #f5f5f4;
+  border: 1px solid #e7e5e4;
 }
 
 .md-dark hr {
-  border-color: #1a2438;
+  border-color: #e7e5e4;
 }
 
 .md-dark th,
 .md-dark td {
-  border-color: #223049;
+  border-color: #e7e5e4;
 }
 
 .md-dark th {
-  background: rgba(255, 255, 255, 0.04);
+  background: #f5f5f4;
 }

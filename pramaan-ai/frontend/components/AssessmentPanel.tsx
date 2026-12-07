@@ -117,7 +117,7 @@ export function AssessmentPanel({ session, onGraded }: AssessmentPanelProps) {
                 }}
                 className={`rounded-md px-2 py-1.5 text-xs font-semibold transition ${
                   kind === option.id
-                    ? "bg-saffron text-[#1a1003]"
+                    ? "bg-saffron text-[#ffffff]"
                     : "text-muted hover:text-parchment"
                 }`}
               >
@@ -212,14 +212,14 @@ export function AssessmentPanel({ session, onGraded }: AssessmentPanelProps) {
               <span className="font-mono">{pct(grading.mastery_before)}</span>
             </div>
             <div className="meter mt-1 h-1.5">
-              <span style={{ width: pct(grading.mastery_before), backgroundColor: "#6aa8ff" }} />
+              <span style={{ width: pct(grading.mastery_before), backgroundColor: "#0f766e" }} />
             </div>
             <div className="mt-2 flex items-center justify-between text-[0.68rem]">
               <span className="text-muted">Mastery after</span>
               <span className="font-mono">{pct(grading.mastery_after)}</span>
             </div>
             <div className="meter mt-1 h-1.5">
-              <span style={{ width: pct(grading.mastery_after), backgroundColor: "#4fd1b8" }} />
+              <span style={{ width: pct(grading.mastery_after), backgroundColor: "#0f766e" }} />
             </div>
           </div>
 

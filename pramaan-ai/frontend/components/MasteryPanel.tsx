@@ -21,8 +21,8 @@ function Ring({ value }: { value: number }) {
       <svg width={size} height={size} className="-rotate-90">
         <defs>
           <linearGradient id="mastery-ring" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#f2a33c" />
-            <stop offset="100%" stopColor="#4fd1b8" />
+            <stop offset="0%" stopColor="#c2410c" />
+            <stop offset="100%" stopColor="#0f766e" />
           </linearGradient>
         </defs>
         <circle
@@ -30,7 +30,7 @@ function Ring({ value }: { value: number }) {
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="#1a2438"
+          stroke="#e7e5e4"
           strokeWidth={stroke}
         />
         <circle
@@ -90,9 +90,9 @@ export function MasteryPanel({ mastery, learner }: MasteryPanelProps) {
         <Ring value={mastery.composite} />
         <div className="min-w-0 flex-1 space-y-2.5">
           {[
-            { label: "Knowledge", value: mastery.p_known, color: "#6aa8ff" },
-            { label: "Recall", value: mastery.retrievability, color: "#4fd1b8" },
-            { label: "Calibration", value: calibration, color: "#f2a33c" },
+            { label: "Knowledge", value: mastery.p_known, color: "#0f766e" },
+            { label: "Recall", value: mastery.retrievability, color: "#0f766e" },
+            { label: "Calibration", value: calibration, color: "#c2410c" },
           ].map((row) => (
             <div key={row.label}>
               <div className="flex items-center justify-between text-[0.68rem]">

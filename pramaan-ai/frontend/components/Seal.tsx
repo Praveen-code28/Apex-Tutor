@@ -3,12 +3,12 @@ export function Seal({ className }: { className?: string }) {
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
       <defs>
         <linearGradient id="seal-stroke" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#f7c06a" />
-          <stop offset="55%" stopColor="#f2a33c" />
-          <stop offset="100%" stopColor="#4fd1b8" />
+          <stop offset="0%" stopColor="#ea580c" />
+          <stop offset="55%" stopColor="#c2410c" />
+          <stop offset="100%" stopColor="#0f766e" />
         </linearGradient>
       </defs>
-      <circle cx="24" cy="24" r="21" fill="#0e1524" stroke="#223049" strokeWidth="1" />
+      <circle cx="24" cy="24" r="21" fill="#f5f5f4" stroke="#e7e5e4" strokeWidth="1" />
       <circle
         cx="24"
         cy="24"
@@ -27,7 +27,7 @@ export function Seal({ className }: { className?: string }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="24" cy="24" r="1.4" fill="#4fd1b8" />
+      <circle cx="24" cy="24" r="1.4" fill="#0f766e" />
     </svg>
   );
 }

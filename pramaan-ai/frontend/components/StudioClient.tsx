@@ -30,10 +30,10 @@ import type {
 type MobileTab = "tutor" | "graph" | "progress";
 
 const LEGEND = [
-  { label: "Current", color: "#f2a33c" },
-  { label: "Mastered", color: "#4fd1b8" },
-  { label: "Learning", color: "#6aa8ff" },
-  { label: "Locked", color: "#4b5870" },
+  { label: "Current", color: "#c2410c" },
+  { label: "Mastered", color: "#0f766e" },
+  { label: "Learning", color: "#0f766e" },
+  { label: "Locked", color: "#d6d3d1" },
 ];
 
 export function StudioClient({ sessionId }: { sessionId: string }) {

@@ -123,7 +123,7 @@ export function VoiceMic({ disabled = false, onTranscript }: VoiceMicProps) {
       </button>
 
       {error && (
-        <div className="absolute bottom-12 right-0 z-20 w-64 rounded-lg border border-rose/40 bg-[#1a0d13] p-2.5 text-[0.68rem] leading-relaxed text-rose shadow-xl">
+        <div className="absolute bottom-12 right-0 z-20 w-64 rounded-lg border border-rose/40 bg-[#ffffff] p-2.5 text-[0.68rem] leading-relaxed text-rose shadow-xl">
           <AlertTriangle className="mr-1 inline h-3 w-3" />
           {error}
           <button

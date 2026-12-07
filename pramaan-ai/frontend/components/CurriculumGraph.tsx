@@ -20,11 +20,11 @@ type ConceptNodeData = { concept: GraphNode };
 type ConceptFlowNode = Node<ConceptNodeData, "concept">;
 
 const STATUS_COLOR: Record<GraphStatus, string> = {
-  mastered: "#4fd1b8",
-  learning: "#6aa8ff",
-  available: "#8f9bb3",
-  locked: "#4b5870",
-  current: "#f2a33c",
+  mastered: "#0f766e",
+  learning: "#0f766e",
+  available: "#a8a29e",
+  locked: "#d6d3d1",
+  current: "#c2410c",
 };
 
 function ConceptNode({ data }: NodeProps<ConceptFlowNode>) {
@@ -37,9 +37,9 @@ function ConceptNode({ data }: NodeProps<ConceptFlowNode>) {
     <div
       className={`w-[188px] rounded-xl border px-3.5 py-3 transition ${
         current
-          ? "border-saffron/80 bg-[#1b1608] shadow-[0_0_0_1px_rgba(242,163,60,0.35),0_18px_40px_-20px_rgba(242,163,60,0.6)]"
+          ? "border-saffron/80 bg-[#ffffff] shadow-[0_0_0_1px_rgba(194,65,12,0.35),0_18px_40px_-20px_rgba(194,65,12,0.6)]"
           : locked
-            ? "border-line-soft bg-[#0b111d] opacity-60"
+            ? "border-line-soft bg-[#fafaf9] opacity-60"
             : "border-line bg-panel"
       }`}
     >
@@ -189,16 +189,16 @@ export function CurriculumGraph({ graph, currentId }: CurriculumGraphProps) {
         nodesConnectable={false}
         proOptions={{ hideAttribution: true }}
       >
-        <Background color="#1a2438" gap={22} size={1} />
+        <Background color="#e7e5e4" gap={22} size={1} />
         <Controls showInteractive={false} position="bottom-left" />
         <MiniMap
           pannable={false}
           zoomable={false}
           nodeColor={(node) =>
-            STATUS_COLOR[(node.data as ConceptNodeData).concept.status] ?? "#4b5870"
+            STATUS_COLOR[(node.data as ConceptNodeData).concept.status] ?? "#d6d3d1"
           }
-          bgColor="#0a0f1b"
-          maskColor="rgba(7, 10, 18, 0.82)"
+          bgColor="#fafaf9"
+          maskColor="rgba(250,250,249,0.82)"
           position="bottom-right"
           style={{ width: 132, height: 94 }}
         />
